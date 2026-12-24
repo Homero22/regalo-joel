@@ -2,7 +2,7 @@
 
 **La biblioteca de Nochebuena**: una página interactiva para regalar a una amante de los libros.
 
-Hay una estantería con frases, una mesa con tres libros, un árbol donde se cuelgan deseos y cinco mariposas doradas escondidas. Al encontrarlas todas se abre el cajón de la estantería, que guarda una carta.
+Hay una estantería con frases, una mesa con tres libros, un árbol donde se cuelgan deseos, un cuadro que abre un álbum y cinco mariposas doradas escondidas. Al encontrarlas todas se abre el cajón de la estantería, que guarda una carta.
 
 ## Verla
 
@@ -16,6 +16,8 @@ Todos los textos están en [`contenido.js`](contenido.js):
 - `firma`: quién hace el regalo.
 - `carta`: el mensaje final.
 - `dedicatoria`: las páginas del segundo libro.
+- `album`: las fotos (carpeta `album/`) y sus pies.
+- `personajes`: lo que dicen Joel y Andre bajo el árbol.
 - `estanteria`: los títulos y las frases de los lomos.
 
 ## Dónde están las mariposas (spoiler)

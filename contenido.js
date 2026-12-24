@@ -24,6 +24,18 @@ const CONTENIDO = {
   // Libro 3 de la mesa
   deseos: { titulo: "Nuestro próximo capítulo", parrafos: ["Este libro está en blanco porque todavía no ha pasado.", "Escribe un deseo o el próximo libro que quieres leer. Quedará colgado en el árbol."] },
 
+  // Álbum: se abre con el cuadro de la sala
+  album: [
+    { titulo: "Los forajidos", retratos: [{ foto: "album/joel.webp", pie: "Joel" }, { foto: "album/andre.webp", pie: "Andre" }] },
+    { foto: "album/hoguera.webp", pie: "Una hoguera, dos forajidos y ninguna prisa.", alt: "Joel y Andre sentados frente a frente junto a una hoguera en el desierto" },
+    { foto: "album/atardecer.webp", pie: "El mejor asiento para ver acabarse el mundo, o el día.", alt: "Joel y Andre de espaldas, mirando el atardecer en el desierto" },
+    { foto: "album/forajidos.webp", pie: "3 a. m. Y todavía no queremos irnos.", alt: "Joel abraza a Andre junto al fuego mientras se pone el sol" }
+  ],
+  personajes: {
+    joel: { t: "Joel", f: "Conejo de guardia. Ha venido hasta debajo del árbol solo para verte abrir esto." },
+    andre: { t: "Andre", f: "El único fantasma que llega a una biblioteca y se queda a leer." }
+  },
+
   // Se abre al reunir las cinco mariposas
   carta: [
     "Has encontrado las cinco mariposas. Sabía que lo harías: quien lee mucho aprende a fijarse en los detalles.",

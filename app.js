@@ -28,6 +28,21 @@ const mariposa = (color = "#d9a441", borde = "#7a4f12") => `
   <path d="M0-9V17M0-9L-7-20M0-9L7-20" stroke="#35211a" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
 const boton = (a, id, texto, dentro, clase = "") =>
   `<g data-a="${a}" data-id="${id}" class="${clase}" role="button" tabindex="0" aria-label="${esc(texto)}">${dentro}</g>`;
+const cuadro = boton("album", "", "Abrir el álbum de fotos", `
+  <rect class="foco" width="224" height="140" rx="3" fill="#d9a441"/><rect x="7" y="7" width="210" height="126" fill="#7a4f12"/>
+  <image href="${esc(C.album.at(-1).foto)}" x="11" y="11" width="202" height="118" preserveAspectRatio="xMidYMid slice"/>`);
+// Joel y Andre en miniatura, sentados bajo el árbol
+const joel = boton("personaje", "joel", "Joel, el conejo", `<g transform="translate(-112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>
+  <path class="foco" d="M-23 0Q-28-42 0-44 28-42 23 0Z" fill="#9c2f2b"/><path d="M-25-20H25V-11H-25Z" fill="#1a1a1f"/><path d="M0-43V0" stroke="#5c1420" stroke-width="2"/>
+  <path d="M-25-58Q-34-88-10-88L-4-96 2-88Q32-90 25-56L16-48H-16Z" fill="#1d1518"/><path d="M-27-72L-14-84-18-66ZM20-86L28-66 18-70Z" fill="#c3272b"/>
+  <path d="M-17-80L-22-112-5-84ZM5-84L16-116 18-78Z" fill="#fff" stroke="#c4962f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-20-78H20V-60Q12-44 0-44-12-44-20-60Z" fill="#e0bda6"/><path d="M-21-78H21V-62Q10-53 0-54-10-53-21-62Z" fill="#fbf7ee"/><path d="M-21-80H21L12-71H-12Z" fill="#c4962f"/>
+  <circle cx="-9" cy="-65" r="4.5" fill="#1a1a1f"/><circle cx="-9" cy="-65" r="1.8" fill="#ff3b30"/><circle cx="10" cy="-65" r="5.5" fill="#ff3b30" stroke="#c4962f" stroke-width="2.5"/><path d="M-3-58H3L0-55Z" fill="#c4962f"/></g>`);
+const andre = boton("personaje", "andre", "Andre, el fantasma", `<g transform="translate(112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>
+  <path class="foco" d="M-24 0Q-26-38 0-40V0Z" fill="#9c2f2b"/><path d="M24 0Q26-38 0-40V0Z" fill="#1a1a1f"/><path d="M-4-26L5-29M-4-17L5-20M-4-8L5-11" stroke="#d5d5d5" stroke-width="2"/>
+  <path d="M-27-36Q-24-92 0-92 24-92 27-36L17-40 9-34 0-39-9-34-17-40Z" fill="#f1f0f4"/><path d="M-17-41L-14-62M17-41L14-62" stroke="#b9b7c9" stroke-width="2"/>
+  <ellipse cx="-9" cy="-64" rx="5.5" ry="6" fill="#111"/><ellipse cx="10" cy="-64" rx="5.5" ry="6" fill="#111"/><path d="M-13-69L-18-73M-14-66L-20-68M14-69L19-73M15-66L21-68" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M-12-50c-4-5-7 0 0 4 7-4 4-9 0-4" fill="#c3272b"/><ellipse cy="-103" rx="19" ry="5" fill="none" stroke="#e8bd55" stroke-width="3.5"/></g>`);
 const oculta = (id, x, y, s) => estado.halladas.has(id) ? "" :
   boton("mariposa", id, "Mariposa dorada", `<g transform="translate(${x} ${y}) scale(${s})"><circle r="44" fill="transparent" class="foco"/>${mariposa()}</g>`);
 
@@ -108,7 +123,7 @@ function arbol() {
     .forEach(([x, y], i) => luces += `<circle class="bombilla" cx="${x}" cy="${y}" r="6" fill="${["#ffcf70", "#e8574f", "#fff1c9"][i % 3]}" style="animation-delay:-${i * .7}s"/>`);
   return `<path d="M-17-80H17V-30H-17Z" fill="#4a2a1a"/><path d="M-50-46H50L38 0H-38Z" fill="#7b1f2d"/><path d="M-54-52H54V-38H-54Z" fill="#d9a441"/>
     ${nivel(-330, -78, 165, "#24583f")}${nivel(-440, -205, 128, "#2c684a")}${nivel(-540, -345, 88, "#357856")}
-    <path d="M0-582l9 21 23 2-17 15 5 23-20-12-20 12 5-23-17-15 23-2z" fill="#ffcf70"/>${luces}<g id="colgados">${colgados()}</g>${oculta("arbol", -72, -262, .48)}`;
+    <path d="M0-582l9 21 23 2-17 15 5 23-20-12-20 12 5-23-17-15 23-2z" fill="#ffcf70"/>${luces}<g id="colgados">${colgados()}</g>${oculta("arbol", -72, -262, .48)}${joel}${andre}`;
 }
 function colgados() {
   let s = estado.deseos.map((d, i) => {
@@ -138,8 +153,8 @@ let vertical;
 function pintar() {
   vertical = innerWidth < innerHeight;
   const L = vertical
-    ? { vb: "0 0 900 1700", suelo: 1330, v: "translate(60 150)", a: "translate(670 692) scale(.95)", e: "translate(40 690)", args: [820, 3, 160], m: "translate(450 1510) scale(1.34)" }
-    : { vb: "0 0 1600 900", suelo: 715, v: "translate(752 66)", a: "translate(1415 800) scale(1.15)", e: "translate(50 62)", args: [580, 4, 148], m: "translate(930 700)" };
+    ? { vb: "0 0 900 1700", suelo: 1330, v: "translate(60 150)", c: "translate(125 549)", a: "translate(670 692) scale(.95)", e: "translate(40 690)", args: [820, 3, 160], m: "translate(450 1510) scale(1.34)" }
+    : { vb: "0 0 1600 900", suelo: 715, v: "translate(752 66)", c: "translate(1112 168)", a: "translate(1415 800) scale(1.15)", e: "translate(50 62)", args: [580, 4, 148], m: "translate(930 700)" };
   let papel = "";
   for (let x = -1500; x < 3200; x += 60) papel += `M${x} -1500V${L.suelo}`;
   const svg = $("#escena");
@@ -151,7 +166,7 @@ function pintar() {
     <rect x="-1500" y="${L.suelo}" width="4700" height="2000" fill="#3f2417"/><rect x="-1500" y="${L.suelo - 24}" width="4700" height="24" fill="#5b3521"/>
     <g font-family="'IM Fell English',Georgia,serif"><g transform="${L.v}">${ventana()}</g>
     ${vertical ? `<g transform="${L.e}">${estanteria(...L.args)}</g><g transform="${L.a}">${arbol()}</g>` : `<g transform="${L.a}">${arbol()}</g><g transform="${L.e}">${estanteria(...L.args)}</g>`}
-    <g transform="${L.m}">${mesa()}</g></g>`;
+    <g transform="${L.c}">${cuadro}</g><g transform="${L.m}">${mesa()}</g></g>`;
 }
 
 /* ---------- Notas ---------- */
@@ -209,14 +224,15 @@ function hallar(id, origen, padre) {
 }
 
 /* ---------- Libros ---------- */
-const TAPAS = { jardin: "#1f3d4d", dedicatoria: "#7b1f2d", deseos: "#2f5d4c" };
+const TAPAS = { jardin: "#1f3d4d", dedicatoria: "#7b1f2d", deseos: "#2f5d4c", album: "#3a2358" };
 let abierto, pagina = 0;
-const porVista = () => matchMedia("(max-width:720px)").matches ? 1 : 2;
+const porVista = () => abierto === "album" || matchMedia("(max-width:720px)").matches ? 1 : 2;
 const paginas = () => abierto === "deseos" ? [C.deseos, { formulario: true }] : C[abierto];
 function abrirLibro(id) {
   callar(); abierto = id; pagina = 0;
+  $("#libro").classList.toggle("de-fotos", id === "album");
   $("#tomo").style.setProperty("--tapa", TAPAS[id]);
-  hojas(); $("#libro").showModal();
+  hojas(); $("#libro").showModal(); $(id === "album" ? "#despues" : "#cerrar").focus();
   if (id === "jardin") {
     for (let i = 0; i < 16; i++) volar([innerWidth / 2, innerHeight / 2], [Math.random() * innerWidth, -40], ["#f4e8cc", "#e7b7a5", "#a9c6d3"][i % 3], 300 + i * 110, $("#libro"));
     estado.posadas = true; guardar(); $("#colgados").innerHTML = colgados();
@@ -225,7 +241,10 @@ function abrirLibro(id) {
 function hojas() {
   const v = porVista(), ps = paginas();
   pagina -= pagina % v;
-  $("#tomo").innerHTML = ps.slice(pagina, pagina + v).map(p => p.formulario ? `<section class="hoja"><form>
+  if (abierto === "album") {
+    const p = ps[pagina], foto = (f, alt) => `<figure><img src="${esc(f.foto)}" alt="${esc(alt || f.pie)}"><figcaption>${esc(f.pie)}</figcaption></figure>`;
+    $("#tomo").innerHTML = `<section class="hoja">${p.retratos ? `<h2>${esc(p.titulo)}</h2><div class="retratos">${p.retratos.map(r => foto(r)).join("")}</div>` : foto(p, p.alt)}</section>`;
+  } else $("#tomo").innerHTML = ps.slice(pagina, pagina + v).map(p => p.formulario ? `<section class="hoja"><form>
       <label for="deseo">Mi deseo</label><textarea id="deseo" maxlength="160" required></textarea>
       <button>Colgar en el árbol</button><p class="aviso" role="status"></p></form></section>`
     : `<section class="hoja"><h2>${esc(p.titulo)}</h2>${p.parrafos.map(t => `<p>${esc(t)}</p>`).join("")}${p.mariposa && !estado.halladas.has("jardin")
@@ -283,6 +302,8 @@ const acciones = {
   },
   tapa: (g, id) => abrirLibro(id),
   mariposa(g, id) { hallar(id, g); g.remove(); },
+  album: () => abrirLibro("album"),
+  personaje: (g, id) => nota(C.personajes[id].f, C.personajes[id].t, g),
   deseo: (g, id) => nota(estado.deseos[id], "Un deseo", g),
   ventana: g => nota("Sigue nevando. No hay ningún sitio adonde ir y eso es una suerte.", "Al otro lado del cristal", g),
   taza: g => nota("Chocolate caliente. Dura exactamente un capítulo.", "La taza", g),
