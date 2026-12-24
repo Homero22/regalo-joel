@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La biblioteca de Nochebuena</title>
+<meta name="description" content="Una biblioteca navideña con libros, deseos y cinco mariposas escondidas.">
+<meta name="theme-color" content="#0f2720">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -36 80 72'%3E%3Cpath fill='%23d9a441' d='M0 4C10-26 34-30 36-14 37-2 18 4 0 4M0 3C16 4 28 12 22 24 16 32 4 20 0 8M0 4C-10-26-34-30-36-14-37-2-18 4 0 4M0 3C-16 4-28 12-22 24-16 32-4 20 0 8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main id="sala" inert>
+  <svg id="escena" role="group" aria-label="Biblioteca navideña" preserveAspectRatio="xMidYMid meet"></svg>
+  <div id="luz" aria-hidden="true"></div>
+  <header id="barra">
+    <div id="contador" role="img" aria-label="0 de 5 mariposas"></div>
+    <button id="pista" type="button">Pista</button>
+    <button id="musica" type="button" aria-pressed="false">Música</button>
+  </header>
+  <aside id="nota" role="status" aria-live="polite"></aside>
+</main>
+
+<section id="entrada">
+  <p id="para"></p>
+  <h1>La biblioteca de Nochebuena</h1>
+  <p>Toca los libros, mira por la ventana y busca cinco mariposas doradas.</p>
+  <button id="encender" type="button">Encender las luces</button>
+</section>
+
+<dialog id="libro" aria-label="Libro abierto">
+  <div id="tomo"></div>
+  <nav>
+    <button id="antes" type="button">Anterior</button>
+    <button id="cerrar" type="button">Cerrar</button>
+    <button id="despues" type="button">Siguiente</button>
+  </nav>
+</dialog>
+
+<dialog id="carta" aria-label="Carta">
+  <article id="papel"></article>
+</dialog>
+
+<script src="contenido.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

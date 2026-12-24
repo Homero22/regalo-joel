@@ -1,0 +1,94 @@
+:root{
+  --pared:#17382e; --noche:#0f2720; --madera:#5b3521; --burdeos:#7b1f2d;
+  --oro:#d9a441; --crema:#f4e8cc; --tinta:#35211a;
+  --titulo:"IM Fell English",Georgia,serif; --texto:"Alegreya",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--pared);color:var(--crema);font:400 1.125rem/1.5 var(--texto)}
+button{font:600 1rem/1 var(--texto);color:var(--crema);background:var(--noche);border:1px solid var(--oro);border-radius:4px;padding:.8rem 1.1rem;min-height:44px;cursor:pointer}
+button:hover{background:var(--burdeos)}
+button:disabled{opacity:.35;cursor:default;background:var(--noche)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+#sala{position:fixed;inset:0}
+#escena{width:100%;height:100%;display:block;overflow:visible}
+#escena [data-a]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#escena [data-a]:focus-visible .foco{stroke:#ffe3a0;stroke-width:5}
+#luz{position:absolute;inset:0;pointer-events:none;background:#04100c;opacity:.8;transition:opacity 2.4s ease}
+.encendida #luz{opacity:0}
+
+.lomo{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+[data-a=lomo]:hover .lomo,.sacado .lomo{transform:translateY(-10px)}
+.torcido .lomo{transform:translate(6px,-6px) rotate(7deg)}
+[data-a=tapa] .cubierta{transition:transform .3s ease}
+[data-a=tapa]:hover .cubierta{transform:translateY(-12px)}
+.ala{animation:aleteo 1.6s ease-in-out infinite alternate}
+.copo{animation:nevar linear infinite}
+.bombilla{animation:brillo 2.6s ease-in-out infinite alternate}
+.vapor{animation:vapor 4s ease-in-out infinite}
+.llama,.halo{opacity:0;transition:opacity .8s}
+.vela-on .llama{opacity:1}.vela-on .halo{opacity:.55}
+.vela-on .llama path{animation:llama .5s ease-in-out infinite alternate}
+.cajon{transition:transform 1s cubic-bezier(.2,.8,.3,1)}
+.abierto .cajon{transform:translateY(16px)}
+.brillo-cajon{opacity:0;transition:opacity 1s}
+.abierto .brillo-cajon{opacity:1}
+@keyframes aleteo{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+@keyframes nevar{from{transform:translate(0,-20px)}to{transform:translate(18px,360px)}}
+@keyframes brillo{from{opacity:.35}to{opacity:1}}
+@keyframes vapor{0%{opacity:0;transform:translateY(8px)}50%{opacity:.6}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes llama{from{transform:scale(1,1)}to{transform:scale(.88,1.08)}}
+
+#barra{position:absolute;top:max(12px,env(safe-area-inset-top));right:16px;display:flex;gap:10px;align-items:center}
+#contador{display:flex;gap:4px;margin-right:6px}
+#contador svg{width:30px;height:28px;fill:none;stroke:var(--oro);stroke-width:3;transition:fill .6s}
+#contador .si{fill:var(--oro)}
+
+#nota{position:absolute;left:0;top:0;width:min(310px,calc(100vw - 24px));background:var(--crema);color:var(--tinta);padding:1rem 1.15rem;border-top:6px solid var(--burdeos);box-shadow:0 10px 26px #0008;visibility:hidden;opacity:0;transition:opacity .25s;pointer-events:none}
+#nota.ver{visibility:visible;opacity:1}
+#nota b{display:block;font:italic 400 1.05rem/1.3 var(--titulo);color:var(--burdeos);margin-bottom:.3rem}
+
+#entrada{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.2s,visibility 1.2s}
+#entrada h1{font:400 clamp(2.5rem,7vw,5rem)/1.05 var(--titulo);margin:.2em 0 .35em;max-width:12em;text-wrap:balance}
+#entrada p{margin:0 0 1.8rem;max-width:32em;text-wrap:balance}
+#entrada #para{font:italic 400 1.5rem/1.2 var(--titulo);color:var(--oro);margin:0}
+.encendida #entrada{opacity:0;visibility:hidden}
+
+dialog{border:0;padding:0;background:none;color:var(--tinta);max-width:none;max-height:none}
+dialog::backdrop{background:#04100cd9}
+#libro{width:100vw;height:100dvh;overflow:hidden}
+#libro[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:16px}
+#tomo{display:grid;grid-template-columns:1fr 1fr;width:min(860px,100%);height:min(540px,calc(100dvh - 130px));background:var(--tapa,var(--burdeos));padding:12px;border-radius:6px;box-shadow:0 24px 60px #000a;animation:abrir .6s cubic-bezier(.2,.8,.3,1)}
+.hoja{background:var(--crema);padding:clamp(1.3rem,4vw,2.6rem);overflow:auto;display:flex;flex-direction:column;justify-content:safe center;animation:pasar .45s ease}
+.hoja:first-child{box-shadow:inset -22px 0 26px -20px #35211a80}
+.hoja+.hoja{box-shadow:inset 22px 0 26px -20px #35211a80}
+.hoja h2,#papel h2{font:400 1.9rem/1.15 var(--titulo);color:var(--burdeos);margin:0 0 1rem;text-wrap:balance}
+.hoja p,#papel p{margin:0 0 .9rem}
+.hoja textarea{width:100%;min-height:120px;resize:none;font:italic 400 1.2rem/1.5 var(--texto);color:var(--tinta);background:none;border:1px solid #35211a66;border-radius:3px;padding:.7rem}
+.hoja label{font-weight:600;margin-bottom:.4rem}
+.hoja form button{margin-top:.8rem}
+.hoja .aviso{min-height:1.5em;margin:.7rem 0 0;color:var(--burdeos)}
+.suelta{align-self:center;background:none;border:0;padding:8px;min-height:0}
+.suelta:hover{background:none}
+.suelta svg{width:92px;height:84px;display:block;overflow:visible}
+#libro nav{display:flex;gap:10px}
+@keyframes abrir{from{transform:perspective(1400px) rotateX(24deg) scale(.7);opacity:0}}
+@keyframes pasar{from{opacity:.2;transform:translateX(12px)}}
+.vuela{position:fixed;left:0;top:0;width:46px;height:42px;pointer-events:none;z-index:5;overflow:visible}
+
+#carta{margin:auto;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#papel{background:var(--crema);padding:clamp(1.6rem,6vw,3.4rem);border:10px solid var(--burdeos);outline:1px solid var(--oro);outline-offset:-18px;font-size:1.2rem;animation:pasar .8s ease}
+#papel .firma{font:italic 400 1.5rem/1.2 var(--titulo);color:var(--burdeos);text-align:right}
+#papel .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem}
+
+@media (max-width:720px){
+  #tomo{grid-template-columns:1fr}
+  .hoja:first-child{box-shadow:inset 22px 0 26px -20px #35211a80}
+  #barra{left:12px;right:12px;gap:8px}
+  #contador{margin-right:auto}
+  #contador svg{width:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .bombilla{opacity:1}.vapor{opacity:.4}
+}

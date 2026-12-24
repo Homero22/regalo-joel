@@ -1,0 +1,68 @@
+// Todo lo que se lee en la página está aquí. Cambia los textos entre comillas.
+const CONTENIDO = {
+  nombre: "",  // Ejemplo: "Lucía". Vacío = «Para ti»
+  firma: "",   // Ejemplo: "Joel". Vacío = sin firma
+
+  // Libro 1 de la mesa
+  jardin: [
+    { titulo: "El jardín de las mariposas", parrafos: ["Dot Hutchison", "Thriller psicológico, 2016. Primer libro de la serie The Collector."] },
+    { titulo: "Sin spoilers", parrafos: [
+      "Una joven rescatada se sienta frente a dos agentes del FBI y empieza a contar su historia. Ellos hacen las preguntas, pero es ella quien decide cuánto saben.",
+      "Es una novela oscura y dura, de las que se leen con la luz encendida." ] },
+    { titulo: "La serie", parrafos: ["The Butterfly Garden (2016)", "The Roses of May (2017)", "The Summer Children (2018)", "The Vanishing Season (2019)"] },
+    { titulo: "Entre las páginas", parrafos: ["De este libro nos quedamos con las mariposas. Las de aquí son de papel y vuelan adonde quieren.", "Una de ellas te estaba esperando. Tócala."], mariposa: true }
+  ],
+
+  // Libro 2 de la mesa
+  dedicatoria: [
+    { titulo: "Dedicatoria", parrafos: ["Para quien siempre lleva un libro en el bolso, por si acaso."] },
+    { titulo: "Capítulo uno", parrafos: ["Hay personas que leen para pasar el rato. Tú lees como quien abre una ventana: entra aire, entra luz y la habitación ya no es la misma."] },
+    { titulo: "Capítulo dos", parrafos: ["Por las veces que dijiste «un capítulo más» y fueron cinco.", "Por los finales que te enfadaron y los personajes que echas de menos como si fueran amigos."] },
+    { titulo: "Capítulo tres", parrafos: ["Esta biblioteca es tuya. Toca los lomos, enciende la vela y busca bien: hay algo guardado en el cajón."] }
+  ],
+
+  // Libro 3 de la mesa
+  deseos: { titulo: "Nuestro próximo capítulo", parrafos: ["Este libro está en blanco porque todavía no ha pasado.", "Escribe un deseo o el próximo libro que quieres leer. Quedará colgado en el árbol."] },
+
+  // Se abre al reunir las cinco mariposas
+  carta: [
+    "Has encontrado las cinco mariposas. Sabía que lo harías: quien lee mucho aprende a fijarse en los detalles.",
+    "Quería regalarte un lugar y no solo una cosa. Un sitio con nieve al otro lado del cristal, una vela encendida y ninguna prisa.",
+    "Ojalá el año que viene te traiga historias que no puedas soltar, tardes largas para leerlas y alguien cerca a quien contárselas.",
+    "Feliz Navidad."
+  ],
+
+  // Lomos de la estantería: t = título, f = frase que aparece al tocarlo
+  estanteria: [
+    { t: "Orgullo y prejuicio", f: "A veces la mejor historia empieza con una mala primera impresión." },
+    { t: "Mujercitas", f: "Una casa llena de voces, un fuego y un libro: la Navidad cabe en muy poco." },
+    { t: "Jane Eyre", f: "Hay voces tranquilas que no se dejan apagar." },
+    { t: "Drácula", f: "Nadie duerme temprano cuando el capítulo termina en una puerta que cruje." },
+    { t: "Emma", f: "Equivocarse también es una forma de conocerse." },
+    { t: "Persuasión", f: "Algunas segundas oportunidades llegan por carta." },
+    { t: "Cuento de Navidad", f: "Nunca es tarde para despertarse siendo otra persona." },
+    { t: "Frankenstein", f: "Toda gran historia empezó siendo una idea en una noche de tormenta." },
+    { t: "Peter Pan", f: "Crecer no obliga a cerrar la ventana." },
+    { t: "El cascanueces", f: "A medianoche, los juguetes también tienen algo que contar." },
+    { t: "La Odisea", f: "Se puede tardar mucho en volver a casa y que siga valiendo la pena." },
+    { t: "Sin título", f: "Este libro estaba mal colocado. Alguien lo dejó así a propósito.", torcido: true },
+    { t: "Heidi", f: "Hay lugares que curan solo con mirarlos." },
+    { t: "Don Quijote", f: "Leer demasiado nunca fue el problema. Fue el principio de la aventura." },
+    { t: "Alicia", f: "Si el día no tiene sentido, prueba a leerlo desde otra página." },
+    { t: "Otra vuelta de tuerca", f: "Los mejores misterios te dejan dudando con la luz apagada." },
+    { t: "Anna Karénina", f: "Un libro gordo es una promesa de compañía." },
+    { t: "Bécquer", f: "Las rimas se guardan en la memoria como flores entre páginas." },
+    { t: "La isla del tesoro", f: "La X del mapa casi siempre señala un sillón cómodo." },
+    { t: "Middlemarch", f: "Las vidas discretas también merecen novelas enormes." },
+    { t: "El gigante egoísta", f: "El invierno se marcha cuando alguien abre la puerta del jardín." },
+    { t: "Sherlock Holmes", f: "Quien relee encuentra las pistas que siempre estuvieron ahí." },
+    { t: "Moby Dick", f: "Todas perseguimos algo. Que sea, al menos, una buena historia." },
+    { t: "Los miserables", f: "Hasta una vela pequeña cambia una habitación entera." },
+    { t: "Pinocho", f: "Las mentiras buenas se llaman novelas." },
+    { t: "Hamlet", f: "Leer o dormir: esa es la cuestión de todas las noches." },
+    { t: "Rayuela", f: "Nadie dijo que hubiera que leer la vida en orden." },
+    { t: "Cumbres borrascosas", f: "Fuera, el viento. Dentro, una manta y doscientas páginas por delante." },
+    { t: "La Celestina", f: "Una biblioteca es una conversación que lleva siglos sin interrumpirse." },
+    { t: "Las mil y una noches", f: "Mientras quede una historia por contar, siempre habrá un mañana." }
+  ]
+};
