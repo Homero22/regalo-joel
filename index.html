@@ -44,7 +44,19 @@
   <article id="papel"></article>
 </dialog>
 
+<dialog id="viaje" aria-label="Viaje al futuro">
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div id="plano"></div>
+  <header><p id="cuando" role="status"></p><div id="linea"><div id="avance"></div></div></header>
+  <button id="volver" type="button">Volver</button>
+  <button id="toque" type="button" hidden><i></i><span></span></button>
+  <footer><p id="pie" role="status"></p><div><button id="avanzar" type="button" hidden></button></div></footer>
+  <button id="saltar" type="button">Saltar</button>
+  <section id="final" hidden></section>
+</dialog>
+
 <script src="contenido.js"></script>
 <script src="app.js"></script>
+<script src="viaje.js"></script>
 </body>
 </html>

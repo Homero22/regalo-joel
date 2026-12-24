@@ -24,16 +24,34 @@ const CONTENIDO = {
   // Libro 3 de la mesa
   deseos: { titulo: "Nuestro próximo capítulo", parrafos: ["Este libro está en blanco porque todavía no ha pasado.", "Escribe un deseo o el próximo libro que quieres leer. Quedará colgado en el árbol."] },
 
+  // Las páginas con futuro: true aparecen solo después del viaje.
   // Álbum: se abre con el cuadro de la sala
   album: [
     { titulo: "Los forajidos", retratos: [{ foto: "album/joel.webp", pie: "Joel" }, { foto: "album/andre.webp", pie: "Andre" }] },
     { foto: "album/hoguera.webp", pie: "Una hoguera, dos forajidos y ninguna prisa.", alt: "Joel y Andre sentados frente a frente junto a una hoguera en el desierto" },
     { foto: "album/atardecer.webp", pie: "El mejor asiento para ver acabarse el mundo, o el día.", alt: "Joel y Andre de espaldas, mirando el atardecer en el desierto" },
-    { foto: "album/forajidos.webp", pie: "3 a. m. Y todavía no queremos irnos.", alt: "Joel abraza a Andre junto al fuego mientras se pone el sol" }
+    { futuro: true, foto: "album/forajidos.webp", pie: "3 a. m. Y todavía no queremos irnos.", alt: "Joel abraza a Andre junto al fuego mientras se pone el sol" }
   ],
   personajes: {
     joel: { t: "Joel", f: "Conejo de guardia. Ha venido hasta debajo del árbol solo para verte abrir esto." },
     andre: { t: "Andre", f: "El único fantasma que llega a una biblioteca y se queda a leer." }
+  },
+
+  // Viaje al futuro: se abre con el reloj de arena, después de leer la carta
+  viaje: {
+    paradas: [
+      { foto: "album/hoguera.webp", cuando: "Una noche cualquiera", accion: "Aviva el fuego", toques: 3, plan: "Sentarnos frente a frente y que la conversación dure más que la leña." },
+      { foto: "album/atardecer.webp", cuando: "Muchos atardeceres después", accion: "Atrapa la estrella", plan: "Conducir sin mapa, con un libro en la guantera y tu música puesta." },
+      { foto: "album/forajidos.webp", cuando: "3:00 a. m.", accion: "Enciende el neón", plan: "Y que den las tres de la mañana sin que ninguno quiera irse." }
+    ],
+    final: {
+      titulo: "Este es solo uno de los futuros posibles",
+      texto: "El resto del libro está en blanco. ¿Escribimos el primer capítulo?",
+      respuestas: [
+        { boton: "Sí, empecemos por un café", respuesta: "Ya tenemos primera página. Díselo a Joel: él pone el café y tú eliges el libro." },
+        { boton: "Sigamos leyendo, sin prisa", respuesta: "Las buenas historias no tienen prisa. La biblioteca seguirá abierta y con la luz encendida." }
+      ]
+    }
   },
 
   // Se abre al reunir las cinco mariposas

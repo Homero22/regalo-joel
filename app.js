@@ -11,10 +11,12 @@ const estado = {
   halladas: new Set(guardado.halladas || []),
   deseos: guardado.deseos || [],
   posadas: !!guardado.posadas,
+  leida: !!guardado.leida,
+  viajado: !!guardado.viajado,
   vela: false
 };
 const guardar = () => { try {
-  localStorage.setItem("biblioteca", JSON.stringify({ halladas: [...estado.halladas], deseos: estado.deseos, posadas: estado.posadas }));
+  localStorage.setItem("biblioteca", JSON.stringify({ halladas: [...estado.halladas], deseos: estado.deseos, posadas: estado.posadas, leida: estado.leida, viajado: estado.viajado }));
 } catch { /* sin almacenamiento, la visita funciona igual */ } };
 
 /* ---------- Dibujo ---------- */
@@ -28,9 +30,10 @@ const mariposa = (color = "#d9a441", borde = "#7a4f12") => `
   <path d="M0-9V17M0-9L-7-20M0-9L7-20" stroke="#35211a" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
 const boton = (a, id, texto, dentro, clase = "") =>
   `<g data-a="${a}" data-id="${id}" class="${clase}" role="button" tabindex="0" aria-label="${esc(texto)}">${dentro}</g>`;
-const cuadro = boton("album", "", "Abrir el álbum de fotos", `
+const album = () => C.album.filter(p => !p.futuro || estado.viajado);
+const cuadro = () => boton("album", "", "Abrir el álbum de fotos", `
   <rect class="foco" width="224" height="140" rx="3" fill="#d9a441"/><rect x="7" y="7" width="210" height="126" fill="#7a4f12"/>
-  <image href="${esc(C.album.at(-1).foto)}" x="11" y="11" width="202" height="118" preserveAspectRatio="xMidYMid slice"/>`);
+  <image href="${esc(album().at(-1).foto)}" x="11" y="11" width="202" height="118" preserveAspectRatio="xMidYMid slice"/>`);
 // Joel y Andre en miniatura, sentados bajo el árbol
 const joel = boton("personaje", "joel", "Joel, el conejo", `<g transform="translate(-112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>
   <path class="foco" d="M-23 0Q-28-42 0-44 28-42 23 0Z" fill="#9c2f2b"/><path d="M-25-20H25V-11H-25Z" fill="#1a1a1f"/><path d="M0-43V0" stroke="#5c1420" stroke-width="2"/>
@@ -92,7 +95,7 @@ function estanteria(ancho, filas, alto) {
         <text transform="translate(${x + w / 2 - 1.5} ${base - h / 2}) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-size="${fs}" fill="${t}">${esc(l.t)}</text></g>`, torcido ? "torcido" : "");
       x += w;
     });
-    s += `<g transform="translate(${adornoIzq ? 64 : ancho - 62} ${base})">${ADORNOS[f % ADORNOS.length]}</g>`;
+    s += `<g transform="translate(${adornoIzq ? 64 : ancho - 62} ${base})">${f ? ADORNOS[f % ADORNOS.length] : boton("reloj", "", "Reloj de arena", `<circle class="brillo-reloj" cy="-42" r="62" fill="url(#calor)" pointer-events="none"/><rect x="-32" y="-90" width="64" height="92" fill="transparent" class="foco"/><g class="arena">${ADORNOS[0]}</g>`, estado.leida ? "despierto" : "")}</g>`;
   }
   // Guirnalda y cajón secreto
   let g = "", paso = ancho / 10;
@@ -166,7 +169,7 @@ function pintar() {
     <rect x="-1500" y="${L.suelo}" width="4700" height="2000" fill="#3f2417"/><rect x="-1500" y="${L.suelo - 24}" width="4700" height="24" fill="#5b3521"/>
     <g font-family="'IM Fell English',Georgia,serif"><g transform="${L.v}">${ventana()}</g>
     ${vertical ? `<g transform="${L.e}">${estanteria(...L.args)}</g><g transform="${L.a}">${arbol()}</g>` : `<g transform="${L.a}">${arbol()}</g><g transform="${L.e}">${estanteria(...L.args)}</g>`}
-    <g transform="${L.c}">${cuadro}</g><g transform="${L.m}">${mesa()}</g></g>`;
+    <g transform="${L.c}">${cuadro()}</g><g transform="${L.m}">${mesa()}</g></g>`;
 }
 
 /* ---------- Notas ---------- */
@@ -227,7 +230,7 @@ function hallar(id, origen, padre) {
 const TAPAS = { jardin: "#1f3d4d", dedicatoria: "#7b1f2d", deseos: "#2f5d4c", album: "#3a2358" };
 let abierto, pagina = 0;
 const porVista = () => abierto === "album" || matchMedia("(max-width:720px)").matches ? 1 : 2;
-const paginas = () => abierto === "deseos" ? [C.deseos, { formulario: true }] : C[abierto];
+const paginas = () => abierto === "deseos" ? [C.deseos, { formulario: true }] : abierto === "album" ? album() : C[abierto];
 function abrirLibro(id) {
   callar(); abierto = id; pagina = 0;
   $("#libro").classList.toggle("de-fotos", id === "album");
@@ -280,7 +283,7 @@ $("#tomo").addEventListener("submit", e => {
 });
 
 function abrirCarta() {
-  callar();
+  callar(); estado.leida = true; guardar(); $("[data-a=reloj]").classList.add("despierto");
   $("#papel").innerHTML = `<h2>${C.nombre ? `Querida ${esc(C.nombre)}:` : "Querida lectora:"}</h2>${C.carta.map(t => `<p>${esc(t)}</p>`).join("")}
     ${C.firma ? `<p class="firma">${esc(C.firma)}</p>` : ""}<div class="botones"><button type="button" data-c="cerrar">Volver a la biblioteca</button><button type="button" data-c="otra">Esconder las mariposas otra vez</button></div>`;
   $("#carta").showModal(); $("#carta").scrollTop = 0;
@@ -288,9 +291,10 @@ function abrirCarta() {
 $("#papel").addEventListener("click", e => {
   const c = e.target.dataset.c;
   if (!c) return;
-  if (c === "otra") { estado.halladas.clear(); estado.vela = false; guardar(); contador(); pintar(); }
+  if (c === "otra") { estado.halladas.clear(); estado.vela = estado.leida = estado.viajado = false; guardar(); contador(); pintar(); }
   $("#carta").close();
 });
+$("#carta").addEventListener("close", () => { if (estado.leida) nota("La arena ha empezado a brillar. Gíralo.", "El reloj se ha despertado", $("[data-a=reloj]")); });
 
 /* ---------- Sala ---------- */
 const acciones = {
@@ -302,6 +306,15 @@ const acciones = {
   },
   tapa: (g, id) => abrirLibro(id),
   mariposa(g, id) { hallar(id, g); g.remove(); },
+  reloj(g) {
+    if (!estado.leida) return nota("La arena está quieta. Quizá despierte cuando leas la carta del cajón.", "El reloj de arena", g);
+    if (document.body.classList.contains("viajando")) return;
+    callar();
+    const r = g.getBoundingClientRect();
+    $("#escena").style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    document.body.classList.add("viajando");
+    setTimeout(() => { Viaje.empezar(); document.body.classList.remove("viajando"); }, quieto ? 0 : 1700);
+  },
   album: () => abrirLibro("album"),
   personaje: (g, id) => nota(C.personajes[id].f, C.personajes[id].t, g),
   deseo: (g, id) => nota(estado.deseos[id], "Un deseo", g),
