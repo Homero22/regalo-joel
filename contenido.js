@@ -1,7 +1,7 @@
 // Todo lo que se lee en la página está aquí. Cambia los textos entre comillas.
 const CONTENIDO = {
-  nombre: "",  // Ejemplo: "Lucía". Vacío = «Para ti»
-  firma: "",   // Ejemplo: "Joel". Vacío = sin firma
+  nombre: "Andrea García",  // Ejemplo: "Lucía". Vacío = «Para ti»
+  firma: "Joel",   // Ejemplo: "Joel". Vacío = sin firma
 
   // Libro 1 de la mesa
   jardin: [
