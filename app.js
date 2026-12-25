@@ -43,7 +43,7 @@ const cuadro = () => boton("album", "", "Abrir el álbum de fotos", `${sombra(4,
   <rect class="foco" width="224" height="140" rx="2" fill="url(#oro)"/><path d="M0 0H224L213 11H11Z" fill="#fff" opacity=".28"/><path d="M0 140H224L213 129H11Z" fill="#000" opacity=".38"/><path d="M224 0V140L213 129V11Z" fill="#000" opacity=".2"/>
   <rect x="4.5" y="4.5" width="215" height="131" fill="none" stroke="#6d4512" stroke-width="1" opacity=".8"/><rect x="10" y="10" width="204" height="120" fill="#1a0e07"/>
   <image href="${esc(album().at(-1).foto)}" x="12" y="12" width="200" height="116" preserveAspectRatio="xMidYMid slice"/><rect x="12" y="12" width="200" height="116" fill="url(#hueco)"/><path d="M12 12H92L42 128H12Z" fill="#fff" opacity=".06"/>`);
-// Joel y Andre en miniatura, como dos figuras de porcelana bajo el árbol
+// Joel y Andrea en miniatura, como dos figuras de porcelana bajo el árbol
 const CUERPO_J = "M-23 0Q-28-42 0-44 28-42 23 0Z", MASCARA = "M-20-78H20V-60Q12-44 0-44-12-44-20-60Z", VELO = "M-27-36Q-24-92 0-92 24-92 27-36L17-40 9-34 0-39-9-34-17-40Z";
 const JOEL = `<path class="foco" d="${CUERPO_J}" fill="#a5302b"/><path d="M-25-20H25V-11H-25Z" fill="#17171c"/><path d="M0-43V0" stroke="#4d0f19" stroke-width="1.6"/><path d="M-13-41Q-17-20-15 0M13-41Q17-20 15 0" stroke="#5c1420" stroke-width="1.2" fill="none" opacity=".7"/><path d="${CUERPO_J}" fill="url(#volumen)"/>
   <path d="M-25-58Q-34-88-10-88L-4-96 2-88Q32-90 25-56L16-48H-16Z" fill="#1d1518"/><path d="M-22-62Q-28-80-12-85M20-62Q26-80 10-85" stroke="#5b4148" stroke-width="1.5" fill="none"/><path d="M-27-72L-14-84-18-66ZM20-86L28-66 18-70Z" fill="#c3272b"/>
@@ -55,7 +55,7 @@ const ANDRE = `<path class="foco" d="M-24 0Q-26-38 0-40V0Z" fill="#a5302b"/><pat
   <path d="M-24-32Q0-22 24-32L20-24Q0-16-20-24Z" fill="#000" opacity=".35"/><path d="${VELO}" fill="#f4f2f6"/><path d="M-17-41Q-19-54-13-66M17-41Q19-54 13-66M-7-36Q-9-46-6-54M8-36Q10-46 6-54" stroke="#9c99b3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/><path d="${VELO}" fill="url(#volumen)"/>
   <ellipse cx="-9" cy="-64" rx="5.5" ry="6" fill="#0c0c0f"/><ellipse cx="10" cy="-64" rx="5.5" ry="6" fill="#0c0c0f"/><circle cx="-10.5" cy="-66.5" r="1.3" fill="#fff" opacity=".8"/><circle cx="8.5" cy="-66.5" r="1.3" fill="#fff" opacity=".8"/><path d="M-13-69L-18-73M-14-66L-20-68M14-69L19-73M15-66L21-68" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M-12-50c-4-5-7 0 0 4 7-4 4-9 0-4" fill="#c3272b"/><ellipse cy="-103" rx="30" ry="14" fill="url(#calida)" opacity=".6"/><ellipse cy="-103" rx="19" ry="5" fill="none" stroke="#7d5410" stroke-width="4.4"/><ellipse cy="-103.6" rx="19" ry="5" fill="none" stroke="#ffd980" stroke-width="2.6"/>`;
-const andre = () => boton("personaje", "andre", "Andre, el fantasma", `<g transform="translate(112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>${apoyo(3, 0, 40, 9)}${ANDRE}</g>`);
+const andre = () => boton("personaje", "andre", "Andrea, el fantasma", `<g transform="translate(112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>${apoyo(3, 0, 40, 9)}${ANDRE}</g>`);
 const oculta = (id, x, y, s) => estado.halladas.has(id) ? "" :
   boton("mariposa", id, "Mariposa dorada", `<g transform="translate(${x} ${y}) scale(${s})"><circle r="44" fill="transparent" class="foco"/>${mariposa()}</g>`);
 

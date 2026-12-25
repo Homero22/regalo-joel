@@ -1,5 +1,5 @@
 "use strict";
-/* Viaje al futuro: túnel 3D (Three.js) con cuatro paradas: Joel sale de Ecuador y se encuentra con Andre en México. Los textos están en contenido.js.
+/* Viaje al futuro: túnel 3D (Three.js) con cuatro paradas: Joel sale de Ecuador y se encuentra con Andrea en México. Los textos están en contenido.js.
    Si no hay WebGL o no carga la librería, el mismo viaje funciona con imágenes planas. */
 const Viaje = (() => {
   const LIB = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";

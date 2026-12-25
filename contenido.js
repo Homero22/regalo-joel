@@ -29,31 +29,31 @@ const CONTENIDO = {
   albumVacio: "Esta foto todavía no ha pasado.",
   album: [
     { foto: "album/joel.webp", pie: "Joel" },
-    { foto: "album/andre.webp", pie: "Andre" },
+    { foto: "album/andre.webp", pie: "Andrea" },
     { foto: "album/oveja.webp", pie: "Para sacarte una sonrisa.", alt: "Dibujo de una oveja de cara negra con los brazos hacia delante" },
     { foto: "album/tulipanes.webp", pie: "Flores que no se marchitan.", alt: "Dibujo de tres tulipanes rosas con el texto: ten bonito día, te amo" },
     { foto: "album/mundo.webp", pie: "Dos puntos y un mismo camino.", alt: "Dibujo del mundo con dos puntos unidos por una línea y el texto: te amo, aunque estés lejos" },
-    { foto: "album/mapa.webp", pie: "De México a Ecuador, sin soltarnos.", alt: "Mapa antiguo con una ruta que une a Andre, en México, con Joel, en Ecuador" },
+    { foto: "album/mapa.webp", pie: "De México a Ecuador, sin soltarnos.", alt: "Mapa antiguo con una ruta que une a Andrea, en México, con Joel, en Ecuador" },
     { foto: "album/puente.webp", pie: "Un puente hasta ti.", alt: "Dibujo de un puente al atardecer con las letras I love you entre los cables" },
     { foto: "album/pinguino.webp", pie: "Con frío, pero con una flor para ti.", alt: "Dibujo de un pingüino con pajarita y un tulipán en la nieve, con el texto: buenas tardes/noches, te amo mucho" },
-    { foto: "album/before-rain.webp", pie: "Before Rain, de Andrea García.", alt: "Portada del libro Before Rain: Joel y Andre bajo un paraguas en una ciudad de noche. La prueba de que el siempre es posible" },
-    { foto: "album/abrazo.webp", pie: "El capítulo que más quiero vivir.", alt: "Ilustración a lápiz en un libro: Joel y Andre abrazados" },
+    { foto: "album/before-rain.webp", pie: "Before Rain, de Andrea García.", alt: "Portada del libro Before Rain: Joel y Andrea bajo un paraguas en una ciudad de noche. La prueba de que el siempre es posible" },
+    { foto: "album/abrazo.webp", pie: "El capítulo que más quiero vivir.", alt: "Ilustración a lápiz en un libro: Joel y Andrea abrazados" },
     { foto: "album/corazones.webp", pie: "Hasta tu pelo dibuja corazones.", alt: "Mechones de pelo negro que forman corazones sobre una sábana blanca" },
-    { foto: "album/hoguera.webp", pie: "Una hoguera, dos forajidos y ninguna prisa.", alt: "Joel y Andre sentados frente a frente junto a una hoguera en el desierto" },
-    { foto: "album/atardecer.webp", pie: "El mejor asiento para ver acabarse el mundo, o el día.", alt: "Joel y Andre de espaldas, mirando el atardecer en el desierto" },
-    { foto: "album/forajidos.webp", pie: "3 a. m. Y todavía no queremos irnos.", alt: "Joel abraza a Andre junto al fuego mientras se pone el sol" },
+    { foto: "album/hoguera.webp", pie: "Una hoguera, dos forajidos y ninguna prisa.", alt: "Joel y Andrea sentados frente a frente junto a una hoguera en el desierto" },
+    { foto: "album/atardecer.webp", pie: "El mejor asiento para ver acabarse el mundo, o el día.", alt: "Joel y Andrea de espaldas, mirando el atardecer en el desierto" },
+    { foto: "album/forajidos.webp", pie: "3 a. m. Y todavía no queremos irnos.", alt: "Joel abraza a Andrea junto al fuego mientras se pone el sol" },
     { futuro: true, foto: "viaje/avion.webp", pie: "El día que salí a buscarte.", alt: "Joel sube a un avión al anochecer con una mochila y un ramo de tulipanes" },
-    { futuro: true, foto: "viaje/encuentro.webp", pie: "El día que nos encontramos.", alt: "Joel y Andre se abrazan frente al Palacio de Bellas Artes, en Ciudad de México" }
+    { futuro: true, foto: "viaje/encuentro.webp", pie: "El día que nos encontramos.", alt: "Joel y Andrea se abrazan frente al Palacio de Bellas Artes, en Ciudad de México" }
   ],
   personajes: {
     joel: { t: "Joel", f: "Conejo de guardia. Ha venido hasta debajo del árbol solo para verte abrir esto." },
-    andre: { t: "Andre", f: "El único fantasma que llega a una biblioteca y se queda a leer." }
+    andre: { t: "Andrea", f: "El único fantasma que llega a una biblioteca y se queda a leer." }
   },
 
   // Historieta: está apoyada en la maceta del árbol. Los diálogos van en orden de lectura.
   historieta: {
     titulo: "El misterio de la estrella",
-    autores: "Con Joel y Andre",
+    autores: "Con Joel y Andrea",
     aviso: "¿Has visto la estrella del árbol? Mira nuestra historieta.",
     toca: "Toca la estrella",
     fin: "La estrella ha vuelto a su sitio. Caso cerrado.",

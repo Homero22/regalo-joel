@@ -129,15 +129,24 @@ dialog::backdrop{background:#04100cd9}
 .apagado .luces{opacity:.16}
 
 /* Reproductores */
-.disco{width:206px;padding:3px;background:#0b0515;border:1px solid var(--oro);border-radius:5px;box-shadow:0 8px 22px #000a}
+/* Una radio antigua: la pantalla es el vídeo (200x113, encogido al 42 %) y al lado van altavoz y perillas */
+.disco{position:relative;display:flex;align-items:center;gap:8px;width:max-content;height:64px;padding:0 9px 0 8px;cursor:pointer;border-radius:13px 13px 8px 8px;
+  background:linear-gradient(#ffffff30,#0000 30%,#00000066),var(--madera) 0 0/300px,#6b3f26;
+  box-shadow:inset 0 1px 1px #ffe0b877,inset 0 0 0 2px #2a140a99,0 0 0 1px #1d0d06,0 7px 14px #000a}
+.disco::before{content:"";position:absolute;right:16px;bottom:100%;width:2px;height:26px;border-radius:2px;background:linear-gradient(90deg,#fff3cf,#a8792c);transform:rotate(24deg);transform-origin:50% 100%}
+.disco::after{content:"";width:46px;height:48px;border-radius:5px;background:
+  radial-gradient(circle at 11px 38px,#fff3cf 0 1.5px,#d9a441 2px 6px,#4d2f0a 6.500px 7.500px,#0000 8px),
+  radial-gradient(circle at 35px 38px,#fff3cf 0 1.5px,#d9a441 2px 6px,#4d2f0a 6.500px 7.500px,#0000 8px),
+  repeating-linear-gradient(#1d0d06 0 2px,#c99a55 2px 4px) 0 0/100% 27px no-repeat}
 .disco:not(:has(iframe)){display:none}
-.disco iframe{display:block;width:100%;height:113px;border:0;border-radius:3px}
-.disco p{display:none;margin:0;padding:.35rem;font:600 .95rem/1.2 var(--texto);color:var(--crema);text-align:center}
+.disco iframe{flex:none;display:block;width:200px;height:113px;margin:8px -116px -57px 0;border:0;border-radius:14px;transform:scale(.42);transform-origin:0 0;align-self:flex-start;outline:4px solid #d9a441;background:#140c08}
+.disco p{display:none;width:74px;margin:0;pointer-events:none;font:600 .95rem/1.1 var(--texto);color:var(--crema);text-align:center;text-shadow:0 1px 2px #000}
+.espera::after{display:none}
 .espera p{display:block}
 #disco-sala{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));visibility:hidden}
 .encendida #disco-sala{visibility:visible}
-#disco-viaje{position:absolute;left:14px;top:max(76px,calc(env(safe-area-inset-top) + 62px))}
-#disco-carta{margin:0 auto 10px}
+#disco-viaje{position:absolute;left:14px;top:max(96px,calc(env(safe-area-inset-top) + 82px))}
+#disco-carta{margin:26px auto 10px}
 @media (min-width:1080px){#disco-carta{position:fixed;left:12px;bottom:8px;margin:0}}
 
 /* Reloj de arena y viaje */

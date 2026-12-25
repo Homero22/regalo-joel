@@ -12,6 +12,13 @@ const Musica = (() => {
     const caja = $("#disco-" + id); if (!caja) return; // el álbum es un archivo, no un vídeo
     const d = discos[id] = { caja, listo: false, falla: false };
     const hueco = document.createElement("div"); caja.prepend(hueco);
+    // Tocar la caja de la radio (fuera de la pantalla) pausa o reanuda la canción
+    caja.onclick = () => {
+      if (!d.listo) return;
+      if (!encendida) $("#musica").click();
+      else if (d.yt.getPlayerState() === YT.PlayerState.PLAYING) d.yt.pauseVideo();
+      else d.yt.playVideo();
+    };
     d.yt = new YT.Player(hueco, {
       width: 200, height: 113, videoId: M[id], host: "https://www.youtube-nocookie.com",
       playerVars: { playsinline: 1, loop: 1, playlist: M[id], rel: 0, origin: location.origin },
