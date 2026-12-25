@@ -36,3 +36,7 @@ Todos los textos están en [`contenido.js`](contenido.js):
 5. Junto a la vela, al encenderla.
 
 Los deseos y el progreso se guardan solo en el navegador de quien visita la página.
+
+## Los materiales
+
+La madera, el cuero, el papel, el abeto, las cortinas y el paisaje se pintan al cargar la página en [`texturas.js`](texturas.js). No son imágenes descargadas; los colores y las formas se cambian ahí.

@@ -1,5 +1,5 @@
 :root{
-  --pared:#17382e; --noche:#0f2720; --madera:#5b3521; --burdeos:#7b1f2d;
+  --pared:#17382e; --noche:#0f2720; --burdeos:#7b1f2d;
   --oro:#d9a441; --crema:#f4e8cc; --tinta:#35211a;
   --titulo:"IM Fell English",Georgia,serif; --texto:"Alegreya",Georgia,serif;
 }
@@ -44,7 +44,7 @@ button:disabled{opacity:.35;cursor:default;background:var(--noche)}
 #contador svg{width:30px;height:28px;fill:none;stroke:var(--oro);stroke-width:3;transition:fill .6s}
 #contador .si{fill:var(--oro)}
 
-#nota{position:absolute;left:0;top:0;width:min(310px,calc(100vw - 24px));background:var(--crema);color:var(--tinta);padding:1rem 1.15rem;border-top:6px solid var(--burdeos);box-shadow:0 10px 26px #0008;visibility:hidden;opacity:0;transition:opacity .25s;pointer-events:none}
+#nota{position:absolute;left:0;top:0;width:min(310px,calc(100vw - 24px));background:var(--papel,var(--crema)) 0 0/384px;color:var(--tinta);padding:1rem 1.15rem;border-top:6px solid var(--burdeos);box-shadow:0 2px 4px #0007,0 16px 36px #000a;visibility:hidden;opacity:0;transition:opacity .25s;pointer-events:none}
 #nota.ver{visibility:visible;opacity:1}
 #nota b{display:block;font:italic 400 1.05rem/1.3 var(--titulo);color:var(--burdeos);margin-bottom:.3rem}
 
@@ -58,10 +58,10 @@ dialog{border:0;padding:0;background:none;color:var(--tinta);max-width:none;max-
 dialog::backdrop{background:#04100cd9}
 #libro{width:100vw;height:100dvh;overflow:hidden}
 #libro[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:16px}
-#tomo{display:grid;grid-template-columns:1fr 1fr;width:min(860px,100%);height:min(540px,calc(100dvh - 130px));background:var(--tapa,var(--burdeos));padding:12px;border-radius:6px;box-shadow:0 24px 60px #000a;animation:abrir .6s cubic-bezier(.2,.8,.3,1)}
-.hoja{background:var(--crema);padding:clamp(1.3rem,4vw,2.6rem);overflow:auto;display:flex;flex-direction:column;justify-content:safe center;animation:pasar .45s ease}
-.hoja:first-child{box-shadow:inset -22px 0 26px -20px #35211a80}
-.hoja+.hoja{box-shadow:inset 22px 0 26px -20px #35211a80}
+#tomo{display:grid;grid-template-columns:1fr 1fr;width:min(860px,100%);height:min(540px,calc(100dvh - 130px));background:linear-gradient(100deg,#ffffff24,#0000 30%,#00000059),var(--cuero) 0 0/110px,var(--tapa,var(--burdeos));padding:14px;border-radius:7px;box-shadow:0 2px 0 #ffffff2e inset,0 0 0 1px #0006,0 10px 18px #0008,0 40px 90px #000c;animation:abrir .6s cubic-bezier(.2,.8,.3,1)}
+.hoja{background:var(--papel,var(--crema)) 0 0/384px;padding:clamp(1.3rem,4vw,2.6rem);overflow:auto;display:flex;flex-direction:column;justify-content:safe center;animation:pasar .45s ease}
+.hoja:first-child{box-shadow:inset -46px 0 46px -30px #2b170e99,inset 3px 0 0 -1px #cdb68a,inset 6px 0 0 -2px #a98f63,inset 0 0 40px #8a673330}
+.hoja+.hoja{box-shadow:inset 46px 0 46px -30px #2b170e99,inset -3px 0 0 -1px #cdb68a,inset -6px 0 0 -2px #a98f63,inset 0 0 40px #8a673330}
 .hoja h2,#papel h2{font:400 1.9rem/1.15 var(--titulo);color:var(--burdeos);margin:0 0 1rem;text-wrap:balance}
 .hoja p,#papel p{margin:0 0 .9rem}
 .hoja textarea{width:100%;min-height:120px;resize:none;font:italic 400 1.2rem/1.5 var(--texto);color:var(--tinta);background:none;border:1px solid #35211a66;border-radius:3px;padding:.7rem}
@@ -85,7 +85,7 @@ dialog::backdrop{background:#04100cd9}
 .vuela{position:fixed;left:0;top:0;width:46px;height:42px;pointer-events:none;z-index:5;overflow:visible}
 
 #carta{margin:auto;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
-#papel{background:var(--crema);padding:clamp(1.6rem,6vw,3.4rem);border:10px solid var(--burdeos);outline:1px solid var(--oro);outline-offset:-18px;font-size:1.2rem;animation:pasar .8s ease}
+#papel{background:var(--papel,var(--crema)) 0 0/384px;box-shadow:inset 0 0 70px #8a673359;padding:clamp(1.6rem,6vw,3.4rem);border:10px solid var(--burdeos);outline:1px solid var(--oro);outline-offset:-18px;font-size:1.2rem;animation:pasar .8s ease}
 #papel .firma{font:italic 400 1.5rem/1.2 var(--titulo);color:var(--burdeos);text-align:right}
 #papel .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem}
 

@@ -51,8 +51,9 @@ const Viaje = (() => {
 
     // Libros y páginas que flotan
     const obj = new THREE.Object3D(), color = new THREE.Color();
-    const enjambre = (geo, mat, cant, desde, hasta, r0, r1, colores) => {
-      const m = new THREE.InstancedMesh(geo, mat, cant), datos = [];
+    const enjambre = (geo, mat, cant, desde, hasta, r0, r1, colores, dentro) => {
+      const m = new THREE.InstancedMesh(geo, mat, cant), datos = [], h = dentro && new THREE.InstancedMesh(dentro[0], dentro[1], cant);
+      if (h) { h.frustumCulled = false; esc3.add(h); }
       for (let i = 0; i < cant; i++) {
         datos.push({ a: az(0, 6.283), r: az(r0, r1), z: -sitio(desde, hasta), g: az(-.9, .9), v: az(.04, .16), f: az(0, 6) });
         m.setColorAt(i, color.set(colores[i % colores.length]));
@@ -62,14 +63,36 @@ const Viaje = (() => {
         datos.forEach((q, i) => {
           const a = q.a + t * q.v;
           obj.position.set(Math.cos(a) * q.r, Math.sin(a) * q.r, q.z); obj.rotation.set(q.f + t * q.g, q.f * 2 + t * q.g * .7, q.f);
-          obj.updateMatrix(); m.setMatrixAt(i, obj.matrix);
+          obj.updateMatrix(); m.setMatrixAt(i, obj.matrix); h?.setMatrixAt(i, obj.matrix);
         });
-        m.instanceMatrix.needsUpdate = true;
+        m.instanceMatrix.needsUpdate = true; if (h) h.instanceMatrix.needsUpdate = true;
       };
     };
-    const libros = enjambre(new THREE.BoxGeometry(1.1, 1.6, .34), new THREE.MeshLambertMaterial(), 120, 7, 125, 3.2, 13, ["#7b1f2d", "#2f5d4c", "#a8762c", "#2c4460", "#8d4a35", "#d8c49a", "#4b2a44"]);
-    const hojasSueltas = enjambre(new THREE.PlaneGeometry(.8, 1.1), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, opacity: .8 }), 150, 60, FIN, 3.5, 15, ["#f4e8cc", "#e8d3b0", "#ffe9c4"]);
-    esc3.add(new THREE.AmbientLight("#b9a0ff", 1.6)); const luz = new THREE.DirectionalLight("#ffc47a", 2.4); luz.position.set(2, 3, 5); esc3.add(luz);
+    // Cada libro: dos tapas y un lomo de cuero, con el bloque de páginas dentro
+    const textura = (c, color = true) => { const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
+    const unir = cajas => {
+      const pos3 = [], nor = [], uvs = [], ind = [];
+      cajas.forEach(([w, h, p, x, y, z]) => { const b = new THREE.BoxGeometry(w, h, p).translate(x, y, z), n0 = pos3.length / 3; pos3.push(...b.attributes.position.array); nor.push(...b.attributes.normal.array); uvs.push(...b.attributes.uv.array); ind.push(...[...b.index.array].map(i => i + n0)); });
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos3, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(ind); return g;
+    };
+    const tapaCuero = document.createElement("canvas"); tapaCuero.width = tapaCuero.height = 256;
+    { const g = tapaCuero.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256); g.drawImage(Pintura.lienzoCuero(), 0, 0); g.strokeStyle = "#ffd98a"; g.lineWidth = 5; g.strokeRect(18, 14, 220, 228); g.lineWidth = 2; g.strokeRect(28, 22, 200, 212); }
+    const mapaTapa = textura(tapaCuero);
+    const cuero = new THREE.MeshStandardMaterial({ map: mapaTapa, bumpMap: mapaTapa, bumpScale: 1.5, roughness: .52, metalness: .08 }), cantos = new THREE.MeshStandardMaterial({ color: "#ead9b4", roughness: .95 });
+    const libros = enjambre(unir([[1.1, 1.6, .05, 0, 0, .165], [1.1, 1.6, .05, 0, 0, -.165], [.06, 1.6, .38, -.55, 0, 0]]), cuero, 120, 7, 125, 3.2, 13, ["#7b1f2d", "#2f5d4c", "#a8762c", "#2c4460", "#8d4a35", "#d8c49a", "#4b2a44"], [new THREE.BoxGeometry(1.02, 1.5, .28), cantos]);
+    const hojaG = new THREE.PlaneGeometry(.8, 1.1, 10, 6), hp = hojaG.attributes.position;
+    for (let i = 0; i < hp.count; i++) { const x = hp.getX(i), y = hp.getY(i); hp.setZ(i, .5 * x * x + .22 * Math.sin(x * 3 + y * 2.6)); }
+    hojaG.computeVertexNormals();
+    const hojasSueltas = enjambre(hojaG, new THREE.MeshStandardMaterial({ map: textura(Pintura.impresa()), side: THREE.DoubleSide, roughness: .9 }), 150, 60, FIN, 3.5, 15, ["#f4e8cc", "#e8d3b0", "#ffe9c4"]);
+    esc3.fog = new THREE.Fog("#3a1650", 30, 125);
+    esc3.add(new THREE.HemisphereLight("#a48cff", "#ff8a4a", 1.5)); const luz = new THREE.DirectionalLight("#ffd09a", 2.8); luz.position.set(2, 3, 5); esc3.add(luz);
+    const farol = new THREE.PointLight("#ffb765", 45, 26, 1.8); esc3.add(farol); // lo llevan las mariposas
+
+    // Nebulosas al fondo, siempre a la misma distancia
+    const mapaNube = textura(Pintura.nebulosa()), nubes = [[-70, 45, 210, .5, 0], [85, 20, 190, .42, 2], [5, -60, 250, .4, 4]].map(([x, y, s, o, g]) => {
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: mapaNube, transparent: true, opacity: o, rotation: g, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false }));
+      m.scale.setScalar(s); m.renderOrder = -2; m.userData = { x, y, g }; esc3.add(m); return m;
+    });
 
     // Las cinco mariposas guían el camino
     const cm = document.createElement("canvas"); cm.width = 80; cm.height = 128;
@@ -99,7 +122,7 @@ const Viaje = (() => {
       const dat = g.getImageData(0, 0, 160, 90).data, prof = (u, v) => dat[(Math.min(89, v * 90 | 0) * 160 + Math.min(159, u * 160 | 0)) * 4] / 255 * 1.25;
       const geo = new THREE.PlaneGeometry(16, 9, 128, 72), P = geo.attributes.position, uv = geo.attributes.uv;
       for (let k = 0; k < P.count; k++) P.setZ(k, prof(uv.getX(k), 1 - uv.getY(k)));
-      const mat = new THREE.MeshBasicMaterial({ map: tex, alphaMap: alfa, transparent: true, opacity: 0, depthWrite: false });
+      const mat = new THREE.MeshBasicMaterial({ map: tex, alphaMap: alfa, transparent: true, opacity: 0, depthWrite: false, fog: false });
       const m = new THREE.Mesh(geo, mat); m.renderOrder = 2; esc3.add(m);
       return { m, mat, brillo: i === 2 ? .28 : 1, meta: i === 2 ? .28 : 1, prof, D: 8 };
     }));
@@ -112,6 +135,8 @@ const Viaje = (() => {
     const chispas = new THREE.Points(cg, new THREE.PointsMaterial({ size: .16, map: punto, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); chispas.frustumCulled = false; chispas.renderOrder = 3; esc3.add(chispas);
     const emitir = (o, cant, tono, fuerza, subida) => { for (let i = 0; i < cant; i++) { const k = turno++ % M; cp.set([o.x + az(-.25, .25), o.y + az(-.1, .2), o.z + az(0, .3)], k * 3); vivas[k] = { v: 1, x: az(-1, 1) * fuerza, y: subida + az(-1, 1) * fuerza, z: az(-.2, .8) * fuerza, c: color.set(tono).toArray() }; } };
     const lucero = new THREE.Sprite(new THREE.SpriteMaterial({ map: punto, color: "#fff0c0", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); lucero.scale.setScalar(1.3); lucero.renderOrder = 3; lucero.visible = false; esc3.add(lucero);
+    // Resplandor del fuego sobre la foto
+    const lumbre = new THREE.Sprite(new THREE.SpriteMaterial({ map: punto, color: "#ff8a35", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false })); lumbre.scale.set(9, 6, 1); lumbre.renderOrder = 3; lumbre.visible = false; esc3.add(lumbre);
 
     const enFoto = (i, [x, y]) => { const u = x / 1600, v = y / 900, f = fotos[i]; return new THREE.Vector3((u - .5) * 16, (.5 - v) * 9, f.m.position.z + f.prof(u, v) + .15); };
     const estrellaEn = t => { const p = enFoto(1, ESCENAS[1].toque), c = cam.aspect < 1 ? -2.6 : 0; p.x += c + Math.sin(t * .55) * (cam.aspect < 1 ? 2.2 : 4.2); p.y += Math.sin(t * 1.1) * .4 - (cam.aspect < 1 ? 0 : .9); p.z += .4; return p; };
@@ -146,6 +171,9 @@ const Viaje = (() => {
         const amp = vert ? 1.5 : .85;
         cam.position.set(cx + sx * amp, cy + sy * .4, -pos); cam.lookAt(cx + sx * amp * .15, cy, -pos - fotos[k].D); cam.rotation.z += Math.sin(pos * .02) * .12 * (1 - w);
         cam.fov = 60 + v * 32 * (1 - w * .6); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+        farol.position.set(cx, cy + 1, -pos - 5);
+        nubes.forEach(n => { n.position.set(cx + n.userData.x, cy + n.userData.y, -pos - 200); n.material.rotation = n.userData.g + (quieto ? 0 : reloj * .006); });
+        lumbre.visible = !!E.fuego && w > .3; if (lumbre.visible) { lumbre.position.copy(enFoto(k, E.fuego)); lumbre.material.opacity = (w - .3) * .34 * fotos[k].brillo * (quieto ? 1 : .82 + .12 * Math.sin(reloj * 11) + .1 * Math.sin(reloj * 17.3)); }
         em.uniforms.largo.value = .12 + v * 9;
         fotos.forEach((f, i) => {
           const dist = PARADAS[i] + f.D - pos;
