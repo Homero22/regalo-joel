@@ -12,7 +12,7 @@ Para ver el viaje en 3D en tu ordenador hace falta un servidor local (`python3 -
 
 ## El viaje al futuro
 
-Después de leer la carta, el reloj de arena de la estantería se despierta. Al girarlo empieza un viaje en 3D con tres paradas. La foto final solo aparece en el cuadro y en el álbum cuando se completa.
+Después de leer la carta, el reloj de arena de la estantería se despierta. Al girarlo empieza un viaje en 3D con cuatro paradas (carpeta `viaje/`): Joel toma un avión en Ecuador, vuela, Andre espera en México y allí se encuentran. Dos de esas imágenes aparecen en el álbum cuando se completa, y la del encuentro pasa al cuadro de la sala.
 
 ## Personalizarla
 
@@ -22,10 +22,14 @@ Todos los textos están en [`contenido.js`](contenido.js):
 - `firma`: quién hace el regalo.
 - `carta`: el mensaje final.
 - `dedicatoria`: las páginas del segundo libro.
-- `album`: las fotos (carpeta `album/`) y sus pies.
-- `viaje`: las tres paradas y el final del viaje al futuro.
+- `album`: las fotos (carpeta `album/`) y sus pies. Se ven de dos en dos, en el orden de la lista, y se amplían al tocarlas.
+- `viaje`: las cuatro paradas y el final del viaje al futuro.
 - `personajes`: lo que dicen Joel y Andre bajo el árbol.
 - `estanteria`: los títulos y las frases de los lomos.
+
+- `musica`: qué suena en la sala, en el viaje, con la carta y en el álbum.
+
+Las canciones se reproducen desde YouTube, así que necesitan internet y un servidor (no funcionan abriendo `index.html` como archivo suelto). Si YouTube no carga, en la sala suena una caja de música.
 
 ## Dónde están las mariposas (spoiler)
 
@@ -36,6 +40,10 @@ Todos los textos están en [`contenido.js`](contenido.js):
 5. Junto a la vela, al encenderla.
 
 Los deseos y el progreso se guardan solo en el navegador de quien visita la página.
+
+## La historieta
+
+Está apoyada en la maceta del árbol. Joel y Andre buscan la estrella de Navidad y, al tocarla en la última página, vuela hasta la punta y enciende el árbol. Las viñetas se dibujan en [`historieta.js`](historieta.js) y los diálogos están en `contenido.js`.
 
 ## Los materiales
 

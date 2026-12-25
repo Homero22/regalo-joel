@@ -71,23 +71,74 @@ dialog::backdrop{background:#04100cd9}
 .suelta{align-self:center;background:none;border:0;padding:8px;min-height:0}
 .suelta:hover{background:none}
 .suelta svg{width:92px;height:84px;display:block;overflow:visible}
-.de-fotos #tomo{grid-template-columns:1fr;width:min(1000px,100%,calc((100dvh - 230px)*1.78 + 60px));height:auto;max-height:calc(100dvh - 110px)}
-.de-fotos .hoja.hoja:first-child{padding:18px;box-shadow:none;text-align:center;justify-content:safe center}
-.de-fotos .hoja h2{margin:.3rem 0 1rem}
-.de-fotos figure{margin:0}
-.de-fotos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2a1a40}
-.de-fotos figcaption{font:italic 400 1.35rem/1.3 var(--titulo);padding:.8rem .4rem .1rem;text-wrap:balance}
-.retratos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,36px);width:min(100%,calc((100dvh - 290px)*2));margin:0 auto}
-.retratos img{aspect-ratio:1}
+/* Álbum: dos fotos por vista, con esquineras, sobre cartulina oscura */
+.de-fotos #tomo{--alto:min(620px,calc(100dvh - 190px));width:min(1080px,100%);height:var(--alto)}
+.de-fotos .hoja.hoja{align-items:center;justify-content:center;padding:18px;overflow:hidden;background:var(--papel,none) 0 0/384px,#4a3a30;background-blend-mode:multiply;animation:none}
+.de-fotos figure{margin:0;max-width:100%;display:flex;flex-direction:column;align-items:center;animation:aparecer .6s ease}
+.foto{position:relative;display:block;max-width:100%;min-height:0;padding:9px;border:0;border-radius:1px;background:#fbf7ee;box-shadow:0 1px 2px #000a,0 9px 20px #0009;cursor:zoom-in;transform:rotate(-1.4deg);transition:transform .25s ease,box-shadow .25s ease}
+.hoja+.hoja .foto{transform:rotate(1.2deg)}
+.foto:hover,.hoja+.hoja .foto:hover{background:#fff;transform:scale(1.025);box-shadow:0 2px 4px #000a,0 18px 34px #000b}
+.foto img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--alto) - 142px)}
+.foto::after{content:"";position:absolute;inset:-5px;pointer-events:none;--c:#c9983f;background:linear-gradient(135deg,var(--c) 50%,#0000 51%) 0 0,linear-gradient(225deg,var(--c) 50%,#0000 51%) 100% 0,linear-gradient(45deg,var(--c) 50%,#0000 51%) 0 100%,linear-gradient(315deg,var(--c) 50%,#0000 51%) 100% 100%;background-size:24px 24px;background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #0008)}
+.de-fotos figcaption{font:italic 400 1.25rem/1.25 var(--titulo);color:#f6e6c4;padding:1.1rem .4rem 0;text-align:center;text-wrap:balance}
+.hueco{display:grid;place-content:center;justify-items:center;width:min(78%,360px);aspect-ratio:4/3;max-height:80%;padding:12px;border:2px dashed #c9983f99;color:#f6e6c4;text-align:center}
+.hueco b{font:400 3.4rem/1 var(--titulo);color:var(--oro)}
+.hueco p{margin:.4rem 0 0;font:italic 400 1.2rem/1.25 var(--titulo)}
+
+/* Foto ampliada, en un portafotos de madera */
+#ampliada{width:100vw;height:100dvh;overflow:hidden;cursor:zoom-out}
+#ampliada[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px}
+#ampliada::backdrop{background:#020806eb}
+#ampliada nav{display:flex;gap:10px}
+#marco{position:relative;max-width:100%;padding:clamp(12px,2vw,24px);border-radius:4px;
+  background:linear-gradient(135deg,#ffffff38,#0000 32%,#00000070),var(--madera) 0 0/420px,#5b3521;
+  box-shadow:inset 0 2px 1px #ffe0b866,inset 2px 0 1px #ffe0b833,inset 0 -3px 3px #000a,inset -3px 0 3px #0008,0 0 0 1px #1d0d06,0 14px 22px #000a,0 46px 80px #000d}
+#marco div{padding:clamp(8px,1.4vw,18px) clamp(8px,1.4vw,18px) 0;background:var(--papel,var(--crema)) 0 0/384px;outline:4px solid #c98f2f;outline-offset:-1px;box-shadow:0 0 0 5px #4d2f0a,inset 0 5px 12px #0007}
+#marco img{display:block;margin:0 auto;max-width:100%;max-height:calc(100dvh - 210px);border:3px solid;border-color:#a8905f #fffaf0 #fffaf0 #a8905f}
+#marco p{margin:0;padding:.55rem 0 .6rem;font:italic 400 1.3rem/1.2 var(--titulo);text-align:center;width:0;min-width:100%}
 #libro nav{display:flex;gap:10px}
+#voz{display:none;width:min(420px,100%);height:40px;flex:none}
+.de-fotos #voz{display:block}
 @keyframes abrir{from{transform:perspective(1400px) rotateX(24deg) scale(.7);opacity:0}}
 @keyframes pasar{from{opacity:.2;transform:translateX(12px)}}
 .vuela{position:fixed;left:0;top:0;width:46px;height:42px;pointer-events:none;z-index:5;overflow:visible}
 
-#carta{margin:auto;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#carta{margin:auto;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--oro) var(--burdeos)}
 #papel{background:var(--papel,var(--crema)) 0 0/384px;box-shadow:inset 0 0 70px #8a673359;padding:clamp(1.6rem,6vw,3.4rem);border:10px solid var(--burdeos);outline:1px solid var(--oro);outline-offset:-18px;font-size:1.2rem;animation:pasar .8s ease}
 #papel .firma{font:italic 400 1.5rem/1.2 var(--titulo);color:var(--burdeos);text-align:right}
 #papel .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem}
+
+/* Historieta */
+.de-comic #tomo{width:min(100%,calc((100dvh - 118px)*1.43));height:auto;gap:3px;padding:6px;border-radius:3px;background:#17100d}
+.de-comic .hoja.hoja{padding:0;overflow:hidden;box-shadow:none;background:#fbf4e2}
+.de-comic .hoja svg{display:block;width:100%;height:auto}
+.la-estrella{cursor:pointer;outline:none}
+.la-estrella>g:not(.toca),.la-estrella>circle{transform-box:view-box}
+.toca{animation:brillo .9s ease-in-out infinite alternate}
+.la-estrella:focus-visible .toca text{fill:#ffe08a}
+.rayos{transform-origin:188px 262px;animation:girar 60s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.volando{position:fixed;left:0;top:0;width:120px;height:120px;z-index:6;pointer-events:none;overflow:visible}
+.chispa{position:fixed;left:-7px;top:-7px;width:14px;height:14px;z-index:6;pointer-events:none;border-radius:50%;background:radial-gradient(#fff 12%,var(--c) 28%,transparent 70%)}
+#resplandor{opacity:.9;transition:opacity 1.6s;pointer-events:none}
+.penumbra{opacity:0;transition:opacity 1.8s .3s}
+.aura{opacity:.85;transition:opacity .8s}
+.luces{transition:opacity 1.6s .5s}
+.apagado #resplandor,.apagado .aura{opacity:0}
+.apagado .penumbra{opacity:1}
+.apagado .luces{opacity:.16}
+
+/* Reproductores */
+.disco{width:206px;padding:3px;background:#0b0515;border:1px solid var(--oro);border-radius:5px;box-shadow:0 8px 22px #000a}
+.disco:not(:has(iframe)){display:none}
+.disco iframe{display:block;width:100%;height:113px;border:0;border-radius:3px}
+.disco p{display:none;margin:0;padding:.35rem;font:600 .95rem/1.2 var(--texto);color:var(--crema);text-align:center}
+.espera p{display:block}
+#disco-sala{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));visibility:hidden}
+.encendida #disco-sala{visibility:visible}
+#disco-viaje{position:absolute;left:14px;top:max(76px,calc(env(safe-area-inset-top) + 62px))}
+#disco-carta{margin:0 auto 10px}
+@media (min-width:1080px){#disco-carta{position:fixed;left:12px;bottom:8px;margin:0}}
 
 /* Reloj de arena y viaje */
 .brillo-reloj{opacity:0}
@@ -129,6 +180,12 @@ dialog::backdrop{background:#04100cd9}
 #viaje [hidden]{display:none}
 
 @media (max-width:720px){
+  .de-fotos #tomo{--alto:calc(100dvh - 164px);grid-template-rows:1fr 1fr}
+  .de-fotos .hoja.hoja{padding:10px;box-shadow:none}
+  .de-fotos .hoja+.hoja{box-shadow:inset 0 10px 14px -10px #000}
+  .foto img{max-height:calc(var(--alto)/2 - 92px)}
+  .de-fotos figcaption{font-size:1.1rem;padding-top:.7rem}
+  .de-comic #tomo{width:min(100%,calc((100dvh - 118px)*.7))}
   #linea{width:36vw}
   #tomo{grid-template-columns:1fr}
   .hoja:first-child{box-shadow:inset 22px 0 26px -20px #35211a80}

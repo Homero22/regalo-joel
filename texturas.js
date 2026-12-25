@@ -112,6 +112,7 @@ const Pintura = (() => {
   }
   const brillito = (g, x, y, r, c) => { const k = g.createRadialGradient(x, y, 0, x, y, r); k.addColorStop(0, `rgba(${c},.75)`); k.addColorStop(.25, `rgba(${c},.25)`); k.addColorStop(1, `rgba(${c},0)`); g.fillStyle = k; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
   // 440 x 640 unidades; el pie del tronco queda en (220, 600)
+  let lienzoAbeto;
   const abeto = () => una("abeto", () => {
     const E = 2, [c, g] = lienzo(440 * E, 640 * E); g.scale(E, E); g.translate(220, 600);
     const ancho = y => 7 + 166 * ((y + 552) / 470) ** .92;
@@ -132,7 +133,11 @@ const Pintura = (() => {
       if (rnd() < .85) { const x = entre(-.8, .8) * w; brillito(g, x, y + 12, 11, "255,196,104"); g.fillStyle = "#ffe9bd"; g.beginPath(); g.arc(x, y + 12, 1.3, 0, 7); g.fill(); }
     }
     ramita(g, 0, -530, 0, -34, 0, .8, 7);
-    return url(c);
+    lienzoAbeto = c; return url(c);
+  });
+  // El mismo abeto a oscuras, para encenderlo cuando vuelve la estrella
+  const abetoNoche = () => una("abetoNoche", () => {
+    const [c, g] = lienzo(880, 1280); g.drawImage(lienzoAbeto, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(4,14,20,.62)"; g.fillRect(0, 0, 880, 1280); return url(c);
   });
   // Guirnalda de n ondas; 40 unidades de margen
   const guirnalda = (ancho, n) => una("guirnalda" + ancho, () => {
@@ -213,5 +218,5 @@ const Pintura = (() => {
     g.fillRect(42, 16, 44, 5); for (let y = 32; y < 158; y += 6.5) g.fillRect(16, y, rnd() < .16 ? entre(30, 70) : 96, 2);
     return c;
   };
-  return { madera, cuero, papel, pared, suelo, sombra, abeto, guirnalda, paisaje, cortinas, nebulosa, impresa, lienzoCuero };
+  return { madera, cuero, papel, pared, suelo, sombra, abeto, abetoNoche, guirnalda, paisaje, cortinas, nebulosa, impresa, lienzoCuero };
 })();

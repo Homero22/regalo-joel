@@ -13,10 +13,11 @@ const estado = {
   posadas: !!guardado.posadas,
   leida: !!guardado.leida,
   viajado: !!guardado.viajado,
+  estrella: !!guardado.estrella,
   vela: false
 };
 const guardar = () => { try {
-  localStorage.setItem("biblioteca", JSON.stringify({ halladas: [...estado.halladas], deseos: estado.deseos, posadas: estado.posadas, leida: estado.leida, viajado: estado.viajado }));
+  localStorage.setItem("biblioteca", JSON.stringify({ halladas: [...estado.halladas], deseos: estado.deseos, posadas: estado.posadas, leida: estado.leida, viajado: estado.viajado, estrella: estado.estrella }));
 } catch { /* sin almacenamiento, la visita funciona igual */ } };
 
 /* ---------- Dibujo ---------- */
@@ -44,17 +45,17 @@ const cuadro = () => boton("album", "", "Abrir el álbum de fotos", `${sombra(4,
   <image href="${esc(album().at(-1).foto)}" x="12" y="12" width="200" height="116" preserveAspectRatio="xMidYMid slice"/><rect x="12" y="12" width="200" height="116" fill="url(#hueco)"/><path d="M12 12H92L42 128H12Z" fill="#fff" opacity=".06"/>`);
 // Joel y Andre en miniatura, como dos figuras de porcelana bajo el árbol
 const CUERPO_J = "M-23 0Q-28-42 0-44 28-42 23 0Z", MASCARA = "M-20-78H20V-60Q12-44 0-44-12-44-20-60Z", VELO = "M-27-36Q-24-92 0-92 24-92 27-36L17-40 9-34 0-39-9-34-17-40Z";
-const joel = () => boton("personaje", "joel", "Joel, el conejo", `<g transform="translate(-112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>${apoyo(3, 0, 40, 9)}
-  <path class="foco" d="${CUERPO_J}" fill="#a5302b"/><path d="M-25-20H25V-11H-25Z" fill="#17171c"/><path d="M0-43V0" stroke="#4d0f19" stroke-width="1.6"/><path d="M-13-41Q-17-20-15 0M13-41Q17-20 15 0" stroke="#5c1420" stroke-width="1.2" fill="none" opacity=".7"/><path d="${CUERPO_J}" fill="url(#volumen)"/>
+const JOEL = `<path class="foco" d="${CUERPO_J}" fill="#a5302b"/><path d="M-25-20H25V-11H-25Z" fill="#17171c"/><path d="M0-43V0" stroke="#4d0f19" stroke-width="1.6"/><path d="M-13-41Q-17-20-15 0M13-41Q17-20 15 0" stroke="#5c1420" stroke-width="1.2" fill="none" opacity=".7"/><path d="${CUERPO_J}" fill="url(#volumen)"/>
   <path d="M-25-58Q-34-88-10-88L-4-96 2-88Q32-90 25-56L16-48H-16Z" fill="#1d1518"/><path d="M-22-62Q-28-80-12-85M20-62Q26-80 10-85" stroke="#5b4148" stroke-width="1.5" fill="none"/><path d="M-27-72L-14-84-18-66ZM20-86L28-66 18-70Z" fill="#c3272b"/>
   <path d="M-17-80L-22-112-5-84ZM5-84L16-116 18-78Z" fill="#fbf4ea" stroke="url(#oro)" stroke-width="4" stroke-linejoin="round"/>
   <path d="${MASCARA}" fill="#e0bda6"/><path d="M-21-78H21V-62Q10-53 0-54-10-53-21-62Z" fill="#fbf7ee"/><path d="${MASCARA}" fill="url(#volumen)"/><path d="M-21-80H21L12-71H-12Z" fill="url(#oro)"/>
-  <circle cx="-9" cy="-65" r="4.5" fill="#1a1a1f"/><circle cx="-9" cy="-65" r="1.8" fill="#ff3b30"/><circle cx="10" cy="-65" r="16" fill="url(#roja)" opacity=".6"/><circle cx="10" cy="-65" r="5.5" fill="#ff3b30" stroke="#c4962f" stroke-width="2.5"/><circle cx="8.6" cy="-66.8" r="1.4" fill="#fff"/><path d="M-3-58H3L0-55Z" fill="#c4962f"/></g>`);
-const andre = () => boton("personaje", "andre", "Andre, el fantasma", `<g transform="translate(112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>${apoyo(3, 0, 40, 9)}
-  <path class="foco" d="M-24 0Q-26-38 0-40V0Z" fill="#a5302b"/><path d="M24 0Q26-38 0-40V0Z" fill="#1c1c22"/><path d="M-4-26L5-29M-4-17L5-20M-4-8L5-11" stroke="#d5d5d5" stroke-width="1.6"/><path d="M-24 0Q-26-38 0-40 26-38 24 0Z" fill="url(#volumen)"/>
+  <circle cx="-9" cy="-65" r="4.5" fill="#1a1a1f"/><circle cx="-9" cy="-65" r="1.8" fill="#ff3b30"/><circle cx="10" cy="-65" r="16" fill="url(#roja)" opacity=".6"/><circle cx="10" cy="-65" r="5.5" fill="#ff3b30" stroke="#c4962f" stroke-width="2.5"/><circle cx="8.6" cy="-66.8" r="1.4" fill="#fff"/><path d="M-3-58H3L0-55Z" fill="#c4962f"/>`;
+const joel = () => boton("personaje", "joel", "Joel, el conejo", `<g transform="translate(-112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>${apoyo(3, 0, 40, 9)}${JOEL}</g>`);
+const ANDRE = `<path class="foco" d="M-24 0Q-26-38 0-40V0Z" fill="#a5302b"/><path d="M24 0Q26-38 0-40V0Z" fill="#1c1c22"/><path d="M-4-26L5-29M-4-17L5-20M-4-8L5-11" stroke="#d5d5d5" stroke-width="1.6"/><path d="M-24 0Q-26-38 0-40 26-38 24 0Z" fill="url(#volumen)"/>
   <path d="M-24-32Q0-22 24-32L20-24Q0-16-20-24Z" fill="#000" opacity=".35"/><path d="${VELO}" fill="#f4f2f6"/><path d="M-17-41Q-19-54-13-66M17-41Q19-54 13-66M-7-36Q-9-46-6-54M8-36Q10-46 6-54" stroke="#9c99b3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/><path d="${VELO}" fill="url(#volumen)"/>
   <ellipse cx="-9" cy="-64" rx="5.5" ry="6" fill="#0c0c0f"/><ellipse cx="10" cy="-64" rx="5.5" ry="6" fill="#0c0c0f"/><circle cx="-10.5" cy="-66.5" r="1.3" fill="#fff" opacity=".8"/><circle cx="8.5" cy="-66.5" r="1.3" fill="#fff" opacity=".8"/><path d="M-13-69L-18-73M-14-66L-20-68M14-69L19-73M15-66L21-68" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M-12-50c-4-5-7 0 0 4 7-4 4-9 0-4" fill="#c3272b"/><ellipse cy="-103" rx="30" ry="14" fill="url(#calida)" opacity=".6"/><ellipse cy="-103" rx="19" ry="5" fill="none" stroke="#7d5410" stroke-width="4.4"/><ellipse cy="-103.6" rx="19" ry="5" fill="none" stroke="#ffd980" stroke-width="2.6"/></g>`);
+  <path d="M-12-50c-4-5-7 0 0 4 7-4 4-9 0-4" fill="#c3272b"/><ellipse cy="-103" rx="30" ry="14" fill="url(#calida)" opacity=".6"/><ellipse cy="-103" rx="19" ry="5" fill="none" stroke="#7d5410" stroke-width="4.4"/><ellipse cy="-103.6" rx="19" ry="5" fill="none" stroke="#ffd980" stroke-width="2.6"/>`;
+const andre = () => boton("personaje", "andre", "Andre, el fantasma", `<g transform="translate(112 4)"><rect x="-32" y="-112" width="64" height="112" fill="transparent"/>${apoyo(3, 0, 40, 9)}${ANDRE}</g>`);
 const oculta = (id, x, y, s) => estado.halladas.has(id) ? "" :
   boton("mariposa", id, "Mariposa dorada", `<g transform="translate(${x} ${y}) scale(${s})"><circle r="44" fill="transparent" class="foco"/>${mariposa()}</g>`);
 
@@ -137,15 +138,19 @@ const ADORNOS = [
 
 const RAMAS = [[-40, -120], [70, -150], [-95, -105], [20, -215], [-60, -225], [85, -100], [-15, -165], [55, -270], [-30, -300], [10, -375], [-25, -430], [115, -92]];
 const ESTRELLA = Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, r = i % 2 ? 12 : 31; return [Math.sin(a) * r, -Math.cos(a) * r].map(v => v.toFixed(1)); });
+const PUNTA = ESTRELLA.map((p, i) => `<path d="M0 0L${p}L${ESTRELLA[(i + 1) % 10]}Z" fill="${i % 2 ? "#b9791f" : "#ffe6a0"}"/>`).join("");
+// La historieta, apoyada en la maceta
+const tebeo = () => boton("comic", "", CONTENIDO.historieta.titulo, `<rect x="-62" y="-92" width="124" height="112" fill="transparent"/><g transform="translate(0 7) rotate(-5)">${apoyo(0, 0, 36, 6, .9)}<rect class="foco" x="-26" y="-68" width="52" height="68" rx="1.5" fill="#fbf4e2" stroke="#17100d" stroke-width="2"/><rect x="-23" y="-65" width="46" height="62" fill="#16204d"/><rect x="-23" y="-65" width="46" height="17" fill="#a5262f"/>
+  <text y="-52.500" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="12" fill="#ffd23e">MISTERIO</text><circle cy="-31" r="22" fill="url(#calida)"/><text y="-22" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="#ffe08a">?</text><g transform="translate(-13 -4) scale(.17)">${JOEL}</g><g transform="translate(13 -4) scale(.17)">${ANDRE}</g><path d="M-26-68H-6L-20 0H-26Z" fill="#fff" opacity=".12"/></g>`);
 function arbol() {
   let luces = "";
   [[-85, -82], [-30, -78], [40, -84], [130, -80], [-120, -78], [-70, -165], [0, -130], [40, -185], [-20, -245], [95, -205], [-90, -205], [30, -330], [-50, -345], [0, -410], [45, -365], [5, -480]]
     .forEach(([x, y], i) => luces += bombilla(x, y, i, .7));
-  const maceta = "M-50-46H50L38 0Q0 7-38 0Z", caras = ESTRELLA.map((p, i) => `<path d="M0 0L${p}L${ESTRELLA[(i + 1) % 10]}Z" fill="${i % 2 ? "#b9791f" : "#ffe6a0"}"/>`).join("");
-  return `${apoyo(0, 2, 210, 22, .9)}<path d="M-17-90H17V-40H-17Z" fill="url(#maderaV)"/><path d="M-17-90H17V-40H-17Z" fill="url(#volumen)"/><ellipse cy="-46" rx="48" ry="6" fill="#1c0e08"/>
+  const maceta = "M-50-46H50L38 0Q0 7-38 0Z";
+  return `<g id="arbol" class="${estado.estrella ? "" : "apagado"}"><g transform="translate(0 -330)"><circle id="resplandor" r="430" fill="url(#calor)"/></g>${apoyo(0, 2, 210, 22, .9)}<path d="M-17-90H17V-40H-17Z" fill="url(#maderaV)"/><path d="M-17-90H17V-40H-17Z" fill="url(#volumen)"/><ellipse cy="-46" rx="48" ry="6" fill="#1c0e08"/>
     <path d="${maceta}" fill="#7b1f2d"/><path d="${maceta}" fill="url(#cuero)"/><path d="${maceta}" fill="url(#volumen)"/><path d="M-54-52Q0-44 54-52V-38Q0-30-54-38Z" fill="url(#barraOro)"/><path d="M-54-52Q0-44 54-52V-38Q0-30-54-38Z" fill="url(#volumen)"/>
-    ${img(Pintura.abeto(), -220, -600, 440, 640)}<circle cy="-558" r="95" fill="url(#calida)" opacity=".75" pointer-events="none"/><g transform="translate(0 -558)">${caras}</g>
-    ${luces}<g id="colgados">${colgados()}</g>${oculta("arbol", -72, -262, .48)}${joel()}${andre()}`;
+    ${img(Pintura.abeto(), -220, -600, 440, 640)}${img(Pintura.abetoNoche(), -220, -600, 440, 640, `class="penumbra"`)}<circle class="aura" cy="-558" r="110" fill="url(#calida)" pointer-events="none"/><g transform="translate(0 -558)" pointer-events="none"><circle r="31" fill="transparent"/><g id="punta"><circle r="31" fill="transparent"/>${estado.estrella ? PUNTA : ""}</g></g>
+    <g class="luces">${luces}</g><g id="colgados">${colgados()}</g>${oculta("arbol", -72, -262, .48)}${joel()}${andre()}${tebeo()}</g>`;
 }
 function colgados() {
   let s = estado.deseos.map((d, i) => {
@@ -206,7 +211,7 @@ function materiales() {
     + lin("vidrio", [[0, "#dff3f5", .5], [.3, "#dff3f5", .1], [.7, "#9cc4cc", .1], [1, "#dff3f5", .42]]) + lin("nieveBola", [[0, "#ffffff"], [1, "#8fa9c4"]], V)
     + rad("bolaVidrio", [[0, "#fff", .3], [.5, "#bfe0ee", .04], [.85, "#8fc0d6", .22], [1, "#e8f7ff", .6]], `cx=".38" cy=".32" r=".72"`) + rad("esfera", [[0, "#fff", .45], [.4, "#fff", 0], [1, "#1a0205", .75]], `cx=".34" cy=".3" r=".78"`)
     + rad("alaLuz", [[0, "#3a1d06", .7], [.3, "#fff", .22], [.75, "#7a3d08", .12], [1, "#2a1204", .75]], `gradientUnits="userSpaceOnUse" cx="0" cy="3" r="40"`)
-    + rad("contacto", [[0, "#000", .85], [.45, "#000", .5], [1, "#000", 0]]) + rad("copo", [[0, "#fff"], [.4, "#fff", .6], [1, "#fff", 0]]) + rad("hueco", [[0, "#000", 0], [.72, "#000", 0], [1, "#02060f", .55]], `r=".78"`)
+    + `<pattern id="trama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.1" fill="#000"/></pattern>` + rad("contacto", [[0, "#000", .85], [.45, "#000", .5], [1, "#000", 0]]) + rad("copo", [[0, "#fff"], [.4, "#fff", .6], [1, "#fff", 0]]) + rad("hueco", [[0, "#000", 0], [.72, "#000", 0], [1, "#02060f", .55]], `r=".78"`)
     + halo("calida", "#ffb347") + halo("roja", "#ff4a38") + halo("blanca", "#ffe9bd") + rad("calor", [[0, "#ffd27d", .9], [.25, "#ffb655", .42], [.6, "#ff9d3c", .1], [1, "#ff9d3c", 0]]) + rad("lunar", [[0, "#8fb8d8", .26], [1, "#8fb8d8", 0]]);
 }
 
@@ -284,15 +289,16 @@ function hallar(id, origen, padre) {
 }
 
 /* ---------- Libros ---------- */
-const TAPAS = { jardin: "#1f3d4d", dedicatoria: "#7b1f2d", deseos: "#2f5d4c", album: "#3a2358" };
+const TAPAS = { jardin: "#1f3d4d", dedicatoria: "#7b1f2d", deseos: "#2f5d4c", comic: "#17100d", album: "#3a2358" };
 let abierto, pagina = 0;
-const porVista = () => abierto === "album" || matchMedia("(max-width:720px)").matches ? 1 : 2;
-const paginas = () => abierto === "deseos" ? [C.deseos, { formulario: true }] : abierto === "album" ? album() : C[abierto];
+const porVista = () => abierto !== "album" && matchMedia("(max-width:720px)").matches ? 1 : 2;
+const paginas = () => abierto === "deseos" ? [C.deseos, { formulario: true }] : abierto === "album" ? C.album : abierto === "comic" ? Array.from({ length: Historieta.total }, (_, i) => i) : C[abierto];
 function abrirLibro(id) {
   callar(); abierto = id; pagina = 0;
   $("#libro").classList.toggle("de-fotos", id === "album");
+  $("#libro").classList.toggle("de-comic", id === "comic");
   $("#tomo").style.setProperty("--tapa", TAPAS[id]);
-  hojas(); $("#libro").showModal(); $(id === "album" ? "#despues" : "#cerrar").focus();
+  hojas(); $("#libro").showModal(); if (id === "album") Musica.poner("album"); $(id === "album" || id === "comic" ? "#despues" : "#cerrar").focus();
   if (id === "jardin") {
     for (let i = 0; i < 16; i++) volar([innerWidth / 2, innerHeight / 2], [Math.random() * innerWidth, -40], ["#f4e8cc", "#e7b7a5", "#a9c6d3"][i % 3], 300 + i * 110, $("#libro"));
     estado.posadas = true; guardar(); $("#colgados").innerHTML = colgados();
@@ -302,9 +308,11 @@ function hojas() {
   const v = porVista(), ps = paginas();
   pagina -= pagina % v;
   if (abierto === "album") {
-    const p = ps[pagina], foto = (f, alt) => `<figure><img src="${esc(f.foto)}" alt="${esc(alt || f.pie)}"><figcaption>${esc(f.pie)}</figcaption></figure>`;
-    $("#tomo").innerHTML = `<section class="hoja">${p.retratos ? `<h2>${esc(p.titulo)}</h2><div class="retratos">${p.retratos.map(r => foto(r)).join("")}</div>` : foto(p, p.alt)}</section>`;
-  } else $("#tomo").innerHTML = ps.slice(pagina, pagina + v).map(p => p.formulario ? `<section class="hoja"><form>
+    $("#tomo").innerHTML = ps.slice(pagina, pagina + v).map((p, i) => `<section class="hoja">${p.futuro && !estado.viajado
+      ? `<div class="hueco"><b>?</b><p>${esc(C.albumVacio)}</p></div>`
+      : `<figure><button type="button" class="foto" data-foto="${pagina + i}" aria-label="Ampliar: ${esc(p.pie)}"><img src="${esc(p.foto)}" alt="${esc(p.alt || p.pie)}"></button><figcaption>${esc(p.pie)}</figcaption></figure>`}</section>`).join("");
+  } else if (abierto === "comic") $("#tomo").innerHTML = ps.slice(pagina, pagina + v).map(Historieta.pagina).join("");
+  else $("#tomo").innerHTML = ps.slice(pagina, pagina + v).map(p => p.formulario ? `<section class="hoja"><form>
       <label for="deseo">Mi deseo</label><textarea id="deseo" maxlength="160" required></textarea>
       <button>Colgar en el árbol</button><p class="aviso" role="status"></p></form></section>`
     : `<section class="hoja"><h2>${esc(p.titulo)}</h2>${p.parrafos.map(t => `<p>${esc(t)}</p>`).join("")}${p.mariposa && !estado.halladas.has("jardin")
@@ -321,6 +329,7 @@ $("#libro").addEventListener("keydown", e => {
   if (e.key === "ArrowRight") $("#despues").click();
 });
 $("#libro").addEventListener("close", () => {
+  Musica.poner("sala");
   document.querySelectorAll("#libro .vuela").forEach(e => e.remove());
   if (estado.halladas.size === TOTAL && abierto === "jardin") nota("El cajón de la estantería está abierto.", "Las cinco mariposas", $("[data-a=cajon]"));
 });
@@ -339,19 +348,44 @@ $("#tomo").addEventListener("submit", e => {
   $("#tomo .aviso").textContent = "Ya cuelga del árbol. Toca el adorno para releerlo.";
 });
 
+/* ---------- Foto ampliada ---------- */
+let ampliada = 0;
+function ampliar(i, desde) {
+  const p = C.album[i], d = $("#ampliada"), f = $("#marco");
+  ampliada = i;
+  f.innerHTML = `<div><img src="${esc(p.foto)}" alt="${esc(p.alt || p.pie)}"><p>${esc(p.pie)}</p></div>`;
+  const ver = k => !!C.album[k] && (!C.album[k].futuro || estado.viajado);
+  $("#previa").disabled = !ver(i - 1); $("#proxima").disabled = !ver(i + 1);
+  if (!d.open) d.showModal();
+  if (!desde || quieto) return;
+  // Crece desde el sitio que ocupa en el álbum
+  const crecer = () => { const a = desde.getBoundingClientRect(), b = f.getBoundingClientRect(); if (b.width) f.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)" }); };
+  const im = f.querySelector("img"); im.complete ? crecer() : im.onload = crecer;
+}
+$("#tomo").addEventListener("click", e => { const b = e.target.closest(".foto"); if (b) ampliar(+b.dataset.foto, b); });
+$("#previa").onclick = () => ampliar(ampliada - 1);
+$("#proxima").onclick = () => ampliar(ampliada + 1);
+$("#ampliada").addEventListener("click", e => { if (!e.target.closest("#previa,#proxima")) $("#ampliada").close(); });
+$("#ampliada").addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") $("#previa").click();
+  if (e.key === "ArrowRight") $("#proxima").click();
+});
+// Al cerrar, el álbum queda en la página de la última foto vista
+$("#ampliada").addEventListener("close", () => { if (abierto !== "album" || !$("#libro").open) return; if (ampliada < pagina || ampliada >= pagina + 2) { pagina = ampliada; hojas(); } $(`[data-foto="${ampliada}"]`)?.focus({ preventScroll: true }); });
+
 function abrirCarta() {
   callar(); estado.leida = true; guardar(); $("[data-a=reloj]").classList.add("despierto");
   $("#papel").innerHTML = `<h2>${C.nombre ? `Querida ${esc(C.nombre)}:` : "Querida lectora:"}</h2>${C.carta.map(t => `<p>${esc(t)}</p>`).join("")}
     ${C.firma ? `<p class="firma">${esc(C.firma)}</p>` : ""}<div class="botones"><button type="button" data-c="cerrar">Volver a la biblioteca</button><button type="button" data-c="otra">Esconder las mariposas otra vez</button></div>`;
-  $("#carta").showModal(); $("#carta").scrollTop = 0;
+  $("#carta").showModal(); $("#carta").scrollTop = 0; Musica.poner("carta");
 }
 $("#papel").addEventListener("click", e => {
   const c = e.target.dataset.c;
   if (!c) return;
-  if (c === "otra") { estado.halladas.clear(); estado.vela = estado.leida = estado.viajado = false; guardar(); contador(); pintar(); }
+  if (c === "otra") { estado.halladas.clear(); estado.vela = estado.leida = estado.viajado = estado.estrella = false; guardar(); contador(); pintar(); }
   $("#carta").close();
 });
-$("#carta").addEventListener("close", () => { if (estado.leida) nota("La arena ha empezado a brillar. Gíralo.", "El reloj se ha despertado", $("[data-a=reloj]")); });
+$("#carta").addEventListener("close", () => { Musica.poner("sala"); if (estado.leida) nota("La arena ha empezado a brillar. Gíralo.", "El reloj se ha despertado", $("[data-a=reloj]")); });
 
 /* ---------- Sala ---------- */
 const acciones = {
@@ -373,7 +407,8 @@ const acciones = {
     setTimeout(() => { Viaje.empezar(); document.body.classList.remove("viajando"); }, quieto ? 0 : 1700);
   },
   album: () => abrirLibro("album"),
-  personaje: (g, id) => nota(C.personajes[id].f, C.personajes[id].t, g),
+  comic: () => abrirLibro("comic"),
+  personaje: (g, id) => nota(C.personajes[id].f + (estado.estrella ? "" : " " + C.historieta.aviso), C.personajes[id].t, g),
   deseo: (g, id) => nota(estado.deseos[id], "Un deseo", g),
   ventana: g => nota("Sigue nevando. No hay ningún sitio adonde ir y eso es una suerte.", "Al otro lado del cristal", g),
   taza: g => nota("Chocolate caliente. Dura exactamente un capítulo.", "La taza", g),
@@ -435,18 +470,23 @@ function programar() {
   }
 }
 function campana() { if (sonando) [84, 88, 91].forEach((m, i) => tocar(m, audio.currentTime + i * .09, .2, 1.4, timbre)); }
-$("#musica").onclick = e => {
-  iniciarAudio(); sonando = !sonando;
-  e.currentTarget.setAttribute("aria-pressed", sonando);
-  e.currentTarget.textContent = sonando ? "Silenciar" : "Música";
-  salida.gain.setTargetAtTime(sonando ? .5 : 0, audio.currentTime, .15);
+function cajaDeMusica(si) {
+  if (!audio) return;
+  salida.gain.setTargetAtTime(si ? .5 : 0, audio.currentTime, .15);
   clearInterval(relojMusica);
-  if (sonando) { siguiente = Math.max(siguiente, audio.currentTime + .1); programar(); relojMusica = setInterval(programar, 400); }
-};
+  if (si) { siguiente = Math.max(siguiente, audio.currentTime + .1); programar(); relojMusica = setInterval(programar, 400); }
+}
+function sonido(si) {
+  iniciarAudio(); sonando = si;
+  $("#musica").setAttribute("aria-pressed", si);
+  $("#musica").textContent = si ? "Silenciar" : "Música";
+  Musica.encender(si);
+}
+$("#musica").onclick = () => sonido(!sonando);
 
 /* ---------- Inicio ---------- */
 $("#para").textContent = C.nombre ? `Para ${C.nombre}` : "Para ti";
-$("#encender").onclick = () => { document.body.classList.add("encendida"); $("#sala").inert = false; $("#pista").focus({ preventScroll: true }); };
+$("#encender").onclick = () => { document.body.classList.add("encendida"); $("#sala").inert = false; Musica.poner("sala"); sonido(true); $("#pista").focus({ preventScroll: true }); };
 let relojTam;
 addEventListener("resize", () => {
   clearTimeout(relojTam);

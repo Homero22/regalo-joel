@@ -1,17 +1,18 @@
 "use strict";
-/* Viaje al futuro: túnel 3D (Three.js) con tres paradas. Los textos están en contenido.js.
+/* Viaje al futuro: túnel 3D (Three.js) con cuatro paradas: Joel sale de Ecuador y se encuentra con Andre en México. Los textos están en contenido.js.
    Si no hay WebGL o no carga la librería, el mismo viaje funciona con imágenes planas. */
 const Viaje = (() => {
   const LIB = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
   const V = CONTENIDO.viaje, LARGO = 170, PARADAS = V.paradas.map((_, i) => LARGO * (i + 1));
   const lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   // Qué parte de cada foto se encuadra en vertical, dónde se toca (en píxeles de 1600x900)
-  // y qué zonas están más cerca: [x, y, ancho, alto, cercanía 0-1]
+  // (alto, dx y dy ajustan el encuadre en horizontal) y qué zonas están más cerca: [x, y, ancho, alto, cercanía 0-1]
   const ESCENAS = [
-    { fx: .5, fw: .6, toque: [825, 715], fuego: [825, 740], cerca: [[180, 570, 380, 220, .45], [530, 540, 330, 480, .72], [1060, 560, 330, 460, .72], [825, 740, 290, 200, .85], [1480, 790, 300, 260, 1], [1430, 480, 300, 160, .25]] },
-    { fx: .36, fw: .56, toque: [1105, 153], cerca: [[100, 560, 230, 200, .4], [370, 540, 300, 520, .8], [650, 580, 330, 480, .8], [1410, 710, 380, 260, 1], [1540, 520, 110, 300, .5]] },
-    { fx: .42, fw: .62, dx: .8, pan: .72, toque: [1450, 305], fuego: [1000, 740], cerca: [[120, 330, 330, 700, .55], [500, 520, 480, 560, .8], [1000, 740, 340, 220, .9], [1420, 380, 360, 340, .4], [1410, 660, 380, 350, .95]] }
-  ];
+    { fx: .62, fw: .58, dx: -.45, dy: .4, alto: 8.9, toque: [1310, 235], cerca: [[900, 480, 330, 850, .45], [1420, 520, 420, 900, .35]] },
+    { fx: .5, fw: .68, toque: [1060, 250], vuelo: 1.1, cerca: [[480, 560, 560, 800, .85], [1560, 450, 160, 900, .9]] },
+    { fx: .5, fw: .46, dy: .2, alto: 8.7, toque: [787, 368], cerca: [[757, 500, 260, 720, .5], [1480, 450, 260, 700, .5], [90, 640, 200, 300, .6]] },
+    { fx: .56, fw: .54, dy: .2, alto: 8.7, toque: [779, 330], cerca: [[790, 480, 330, 830, .55], [480, 765, 300, 160, .9], [200, 240, 480, 460, .4]] }
+  ], ULTIMA = ESCENAS.length - 1;
   let THREE, d, motor, pos, vel, sig, fase, pulsado, raf, antes, mx, my, toques;
   const el = s => d.querySelector(s);
 
@@ -105,7 +106,7 @@ const Viaje = (() => {
     const borde = document.createElement("canvas"); borde.width = 128; borde.height = 72;
     const bx = borde.getContext("2d"), px = bx.createImageData(128, 72);
     for (let y = 0; y < 72; y++) for (let x = 0; x < 128; x++) {
-      const s = v => { v = lim(v); return v * v * (3 - 2 * v); }, k = 255 * s(Math.min(x, 127 - x) / 8) * s(Math.min(y, 71 - y) / 12);
+      const s = v => { v = lim(v); return v * v * (3 - 2 * v); }, k = 255 * s(Math.min(x, 127 - x) / 8) * s(Math.min(y / 7, (71 - y) / 12));
       px.data.set([k, k, k, 255], (y * 128 + x) * 4);
     }
     bx.putImageData(px, 0, 0); const alfa = new THREE.CanvasTexture(borde);
@@ -124,7 +125,7 @@ const Viaje = (() => {
       for (let k = 0; k < P.count; k++) P.setZ(k, prof(uv.getX(k), 1 - uv.getY(k)));
       const mat = new THREE.MeshBasicMaterial({ map: tex, alphaMap: alfa, transparent: true, opacity: 0, depthWrite: false, fog: false });
       const m = new THREE.Mesh(geo, mat); m.renderOrder = 2; esc3.add(m);
-      return { m, mat, brillo: i === 2 ? .28 : 1, meta: i === 2 ? .28 : 1, prof, D: 8 };
+      return { m, mat, brillo: i === ULTIMA ? .28 : 1, meta: i === ULTIMA ? .28 : 1, prof, D: 8 };
     }));
 
     // Chispas
@@ -139,19 +140,20 @@ const Viaje = (() => {
     const lumbre = new THREE.Sprite(new THREE.SpriteMaterial({ map: punto, color: "#ff8a35", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false })); lumbre.scale.set(9, 6, 1); lumbre.renderOrder = 3; lumbre.visible = false; esc3.add(lumbre);
 
     const enFoto = (i, [x, y]) => { const u = x / 1600, v = y / 900, f = fotos[i]; return new THREE.Vector3((u - .5) * 16, (.5 - v) * 9, f.m.position.z + f.prof(u, v) + .15); };
-    const estrellaEn = t => { const p = enFoto(1, ESCENAS[1].toque), c = cam.aspect < 1 ? -2.6 : 0; p.x += c + Math.sin(t * .55) * (cam.aspect < 1 ? 2.2 : 4.2); p.y += Math.sin(t * 1.1) * .4 - (cam.aspect < 1 ? 0 : .9); p.z += .4; return p; };
+    const estrellaEn = t => { const p = enFoto(1, ESCENAS[1].toque), v = ESCENAS[1].vuelo; p.x += Math.sin(t * .55) * v; p.y += Math.sin(t * 1.1) * .4; p.z += .4; return p; };
     function medir() {
       const w = lienzo.clientWidth, h = lienzo.clientHeight; R.setSize(w, h, false); cam.aspect = w / h;
-      fotos.forEach((f, i) => { f.D = (cam.aspect < 1 ? 16 * ESCENAS[i].fw / cam.aspect : Math.min(14 / cam.aspect, 7.9)) / 1.1547; f.m.position.z = -(PARADAS[i] + f.D); });
+      fotos.forEach((f, i) => { f.D = (cam.aspect < 1 ? 16 * ESCENAS[i].fw / cam.aspect : Math.min((ESCENAS[i].alto ? 15.8 : 14) / cam.aspect, ESCENAS[i].alto || 7.9)) / 1.1547; f.m.position.z = -(PARADAS[i] + f.D); });
     }
     medir();
     let reloj = 0, pan = 0, sx = 0, sy = 0, ascua = 0;
     return {
       medir,
       efecto(i, k) {
-        if (i === 0) emitir(enFoto(0, ESCENAS[0].fuego), 45 + k * 35, "#ff9a3d", .9 + k * .3, 1.6 + k * .5);
+        if (i === 0) emitir(enFoto(0, ESCENAS[0].toque), 110, "#ffc56b", 1.4, .6);
         if (i === 1) { emitir(estrellaEn(reloj), 150, "#ffe9b0", 2.4, .2); lucero.visible = false; }
-        if (i === 2) fotos[2].meta = 1;
+        if (i === 2) emitir(enFoto(2, ESCENAS[2].toque), 35 + k * 30, "#ff7fa8", .8 + k * .4, .9);
+        if (i === ULTIMA) { fotos[i].meta = 1; emitir(enFoto(i, ESCENAS[i].toque), 220, "#ffb3d1", 2.6, .7); }
       },
       donde(i) {
         const p = (i === 1 ? estrellaEn(reloj) : enFoto(i, ESCENAS[i].toque)).project(cam);
@@ -165,7 +167,7 @@ const Viaje = (() => {
         // En vertical, la última parada empieza en el letrero y luego se desliza hasta ellos
         const meta = E.pan && fotos[k].meta < 1 ? E.pan - E.fx : 0;
         pan = E.pan ? (quieto || w < .3 ? meta : pan + (meta - pan) * Math.min(1, dt * 1.1)) : 0;
-        const cx = vert ? (E.fx + pan - .5) * 16 * w : (E.dx || 0) * w, cy = vert ? -1.4 * w : 0;
+        const cx = vert ? (E.fx + pan - .5) * 16 * w : (E.dx || 0) * w, cy = (vert ? .1 : E.dy || 0) * w;
         const vaiven = quieto ? 0 : Math.sin(reloj * .45) * .35;
         sx += (mx + vaiven - sx) * Math.min(1, dt * 4); sy += (my - sy) * Math.min(1, dt * 4);
         const amp = vert ? 1.5 : .85;
@@ -203,9 +205,9 @@ const Viaje = (() => {
   /* ---------- Versión plana ---------- */
   function motorPlano() {
     const caja = el("#plano"); caja.innerHTML = V.paradas.map(p => `<img src="${esc(p.foto)}" alt="">`).join("");
-    const f = [...caja.children]; f[2].style.filter = "brightness(.35)";
+    const f = [...caja.children]; f[ULTIMA].style.filter = "brightness(.35)";
     return { medir() {}, fin() { caja.innerHTML = ""; }, donde: () => [innerWidth / 2, innerHeight * .45],
-      efecto(i) { if (i === 2) f[2].style.filter = ""; },
+      efecto(i) { if (i === ULTIMA) f[i].style.filter = ""; },
       pintar() { f.forEach((m, i) => { const x = Math.abs(PARADAS[i] - pos); m.style.opacity = lim(1 - x / 60); m.style.transform = `scale(${1 + x / 300})`; }); } };
   }
 
@@ -274,14 +276,14 @@ const Viaje = (() => {
       if (r === "volver") return d.close();
       el("#final").innerHTML = `<h2 tabindex="-1">${esc(V.final.respuestas[r].respuesta)}</h2><div><button type="button" data-r="volver">Volver a la biblioteca</button></div>`; el("#final").firstElementChild.focus(); campana();
     });
-    d.addEventListener("close", () => { cancelAnimationFrame(raf); pulsado = false; fase = "nada"; motor?.fin(); motor = null; if (estado.viajado) nota("Hay una página nueva en el álbum.", "De vuelta", document.querySelector("[data-a=album]")); });
+    d.addEventListener("close", () => { Musica.poner("sala"); cancelAnimationFrame(raf); pulsado = false; fase = "nada"; motor?.fin(); motor = null; if (estado.viajado) nota("Hay una página nueva en el álbum.", "De vuelta", document.querySelector("[data-a=album]")); });
   }
   async function empezar() {
     if (!d) preparar();
     if (d.open) return;
     pos = 0; vel = 0; sig = 0; mx = my = 0; pulsado = false; fase = "carga"; antes = 0;
     d.className = ""; el("#final").hidden = el("#toque").hidden = el("#avanzar").hidden = true; el("#saltar").hidden = false; el("#pie").textContent = ""; el("#cuando").textContent = "El reloj está girando";
-    d.showModal();
+    d.showModal(); Musica.poner("viaje");
     // Un lienzo nuevo en cada viaje: el contexto WebGL anterior ya se liberó
     const l = document.createElement("canvas"); l.id = "lienzo"; l.setAttribute("aria-hidden", "true"); el("#lienzo").replaceWith(l);
     let m;

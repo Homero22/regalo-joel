@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -36 80 72'%3E%3Cpath fill='%23d9a441' d='M0 4C10-26 34-30 36-14 37-2 18 4 0 4M0 3C16 4 28 12 22 24 16 32 4 20 0 8M0 4C-10-26-34-30-36-14-37-2-18 4 0 4M0 3C-16 4-28 12-22 24-16 32-4 20 0 8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Bangers&family=Patrick+Hand&family=IM+Fell+English:ital@0;1&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -19,8 +19,9 @@
   <header id="barra">
     <div id="contador" role="img" aria-label="0 de 5 mariposas"></div>
     <button id="pista" type="button">Pista</button>
-    <button id="musica" type="button" aria-pressed="false">Música</button>
+    <button id="musica" type="button" aria-pressed="true">Silenciar</button>
   </header>
+  <div id="disco-sala" class="disco"><p>Toca para escuchar</p></div>
   <aside id="nota" role="status" aria-live="polite"></aside>
 </main>
 
@@ -33,6 +34,7 @@
 
 <dialog id="libro" aria-label="Libro abierto">
   <div id="tomo"></div>
+  <audio id="voz" controls preload="auto" aria-label="Mensaje de voz"></audio>
   <nav>
     <button id="antes" type="button">Anterior</button>
     <button id="cerrar" type="button">Cerrar</button>
@@ -40,13 +42,24 @@
   </nav>
 </dialog>
 
+<dialog id="ampliada" aria-label="Foto ampliada">
+  <div id="marco"></div>
+  <nav>
+    <button id="previa" type="button">Anterior</button>
+    <button id="cierra-foto" type="button" autofocus>Cerrar</button>
+    <button id="proxima" type="button">Siguiente</button>
+  </nav>
+</dialog>
+
 <dialog id="carta" aria-label="Carta">
-  <article id="papel"></article>
+  <div id="disco-carta" class="disco"><p>Toca para escuchar</p></div>
+  <article id="papel" tabindex="-1" autofocus></article>
 </dialog>
 
 <dialog id="viaje" aria-label="Viaje al futuro">
   <canvas id="lienzo" aria-hidden="true"></canvas>
   <div id="plano"></div>
+  <div id="disco-viaje" class="disco"><p>Toca para escuchar</p></div>
   <header><p id="cuando" role="status"></p><div id="linea"><div id="avance"></div></div></header>
   <button id="volver" type="button">Volver</button>
   <button id="toque" type="button" hidden><i></i><span></span></button>
@@ -58,6 +71,8 @@
 <script src="contenido.js"></script>
 <script src="texturas.js"></script>
 <script src="app.js"></script>
+<script src="historieta.js"></script>
 <script src="viaje.js"></script>
+<script src="musica.js"></script>
 </body>
 </html>
